@@ -1,0 +1,3 @@
+# Laya 决策服务；复用 PyTorch / Transformers，无额外 Web 框架。
+# macOS: ./安装Mac环境.command；Windows: pwsh scripts/setup.ps1
+laya==0.4.7

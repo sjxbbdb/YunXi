@@ -1,0 +1,18 @@
+[package]
+name = "yunxi-bot-cli"
+description = "YunXi Bot 命令行与常驻守护入口"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "yunxi-bot"
+path = "src/main.rs"
+
+[dependencies]
+yunxi-bot-core = { workspace = true }
+serde_json = { workspace = true }
+# 展示决策时间用。核心已依赖它，这里只是复用同一个 workspace 依赖。
+chrono = { workspace = true }
