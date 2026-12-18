@@ -11,9 +11,9 @@
 - 每个子项目保持独立：有自己的 `README.md`、构建文件和工具链。顶层不是统一的 Cargo workspace；进入对应目录按各自 README 使用。
 - 原 GitHub 仓库仍然保留，暂未归档。
 
-## 快速开始：macOS 原生聊天 MVP（2026-12-18）
+## 快速开始：macOS 聊天 MVP（2026-12-18）
 
-目前的最小闭环：**SwiftUI 原生窗口 → YunXi-Bot `chat-server` → mlx-serve（Qwen4-35B-A3B-Uncensored-MLX-AD-4bit，512K）**，只做聊天。
+目前的最小闭环：**Electron/React 聊天客户端（coss ui Chat）→ YunXi-Bot `chat-server` → mlx-serve（Qwen4-35B-A3B-Uncensored-MLX-AD-4bit，512K）**，只做聊天。SwiftUI 旧版保留作 fallback。
 
 1. 权重和运行数据不随仓库提交；本机放在 `repos/YunXi-Bot/data/models/Qwen4-35B-A3B-Uncensored-MLX-AD-4bit`，引擎在 `~/Applications/mlx-serve/mlx-serve`。
 2. 一键启动（如 mlx-serve 未运行，会先按 `--kv-quant 8 --ctx-size 524288` 拉起，再打开 app）：
@@ -23,17 +23,20 @@
    ```
 
 3. 窗口里直接打字，Enter 发送，Shift+Enter 换行。关闭窗口不会停止 mlx-serve。
-4. 从源码重建：
+4. 从源码重建（Electron/React 版）：
 
    ```bash
    cd repos/YunXi-Bot
    cargo build --release
-   bash scripts/build-macos-chat-swiftui.sh
+   (cd native/macos/chat-electron && npm ci && node node_modules/electron/install.js)
+   bash scripts/build-macos-chat-electron.sh
    ```
+
+   旧 SwiftUI 版仍可 `bash scripts/build-macos-chat-swiftui.sh` 重建（`云熙聊天.app` 是 fallback）。
 
 当前只开了 chat-only MVP：默认模型已切到 Qwen4 无审查版，工具、Laya 分类、记忆/嵌入的旧依赖还没接回，详见 [`repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md`](repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md)。
 
-**2026-12-18 晚更新**：聊天外壳已按 21st.dev 的 Liquid Glass 组件源码重做——Suraj 水纹背景 + `Liquid Glass Expandable Sidebar` 侧栏 + `AI Prompt Input Box` composer + Apple Liquid Glass Switcher 胶囊（原生 SwiftUI `glassEffect`）。详见 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。
+**2026-12-18 夜更新**：默认外壳切到 **Electron + React 19 + [coss ui](https://coss.com/ui) Chat（MIT）**，做成浅纸 / 海玻璃 / 墨绿的中性 macOS 通信工具感，刻意避开紫渐变、星芒、机器人头像等“AI 味”。旧的 21st.dev Liquid Glass 复刻版保留在 SwiftUI（commit `8baf1f7c`）。详见 [ELECTRON-CHAT-UI-20261218.md](repos/YunXi-Bot/docs/ELECTRON-CHAT-UI-20261218.md)；此前 SwiftUI 版见 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。
 
 ## 子项目
 

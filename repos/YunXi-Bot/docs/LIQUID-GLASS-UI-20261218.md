@@ -1,5 +1,7 @@
 # 云熙 · Liquid Glass 外壳（2026-12-18）
 
+> 这一版是 SwiftUI 原生复刻，commit `8baf1f7c`。之后默认外壳已切到 Electron/React + coss ui Chat，见 [ELECTRON-CHAT-UI-20261218.md](ELECTRON-CHAT-UI-20261218.md)；本文保留为设计参考。
+
 这次不是看截图猜样式，而是把 21st.dev 上选中组件的源码取下来，按源码里的结构、数值、颜色和动效在原生 SwiftUI 里复刻。
 
 - 侧栏：`Liquid Glass Expandable Sidebar`（MIT，Troy Lorents / Automate Flows）

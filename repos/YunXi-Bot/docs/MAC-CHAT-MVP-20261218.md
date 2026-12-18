@@ -1,5 +1,7 @@
 # macOS 原生聊天 MVP（2026-12-18）
 
+> 后续更新：默认聊天外壳已经切到 **Electron/React + coss ui Chat**，见 [ELECTRON-CHAT-UI-20261218.md](ELECTRON-CHAT-UI-20261218.md)。本文保留的是最初 SwiftUI 窗口 + Rust 后端的接线与验收记录；后端协议、Qwen4 适配和 `--chat-only` 仍然有效。
+
 目标：以本机已有的 YunXi-Bot 为基础，先把「**有界面、能聊天**」跑通。
 
 ## 已验收链路
@@ -10,7 +12,7 @@
 - 模型：`Qwen4-35B-A3B-Uncensored-MLX-AD-4bit`（4bit），mlx-serve 参数 `--kv-quant 8 --ctx-size 524288`，监听 `127.0.0.1:11234`
 - 后端：`cargo build --release` → `target/release/yunxi-bot`
 - 窗口：`bash scripts/build-macos-chat-swiftui.sh` → `target/macos/云熙聊天.app`
-- 一键启动：仓库根目录的 `启动云熙聊天.command`（会按需拉起 mlx-serve，再 `open` app）；脚本通过 `YUNXI_REPO_ROOT` 把 app 绑定到总仓库里的 `repos/YunXi-Bot`
+- 一键启动（当时）：`启动云熙聊天.command` 按需拉起 mlx-serve；现在脚本优先启动 Electron 版 `target/macos/云熙.app`，SwiftUI 版为 fallback
 
 ## 本次改动
 
