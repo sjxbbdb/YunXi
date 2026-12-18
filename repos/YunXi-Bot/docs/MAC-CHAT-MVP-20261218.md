@@ -10,7 +10,7 @@
 - 模型：`Qwen4-35B-A3B-Uncensored-MLX-AD-4bit`（4bit），mlx-serve 参数 `--kv-quant 8 --ctx-size 524288`，监听 `127.0.0.1:11234`
 - 后端：`cargo build --release` → `target/release/yunxi-bot`
 - 窗口：`bash scripts/build-macos-chat-swiftui.sh` → `target/macos/云熙聊天.app`
-- 一键启动：仓库根目录的 `启动云熙聊天.command`（会按需拉起 mlx-serve，再 `open` app）
+- 一键启动：仓库根目录的 `启动云熙聊天.command`（会按需拉起 mlx-serve，再 `open` app）；脚本通过 `YUNXI_REPO_ROOT` 把 app 绑定到总仓库里的 `repos/YunXi-Bot`
 
 ## 本次改动
 

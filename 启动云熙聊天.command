@@ -50,4 +50,6 @@ if ! ready; then
 fi
 
 echo "打开「云熙」窗口…"
-open "$APP"
+# app 在 monorepo 的 target 下（本机 target 是旧 checkout 的 symlink），
+# 显式把 repo root 指到总仓库，避免 LaunchServices 解析到旧路径。
+open --env "YUNXI_REPO_ROOT=$BOT" "$APP"
