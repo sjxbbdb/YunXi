@@ -1,0 +1,4268 @@
+{
+  "files": {
+    "crates/yunxi-base/src/clipboard.rs": {
+      "tests": 89,
+      "total": 546
+    },
+    "crates/yunxi-base/src/config/builtin_plugins.rs": {
+      "tests": 66,
+      "total": 487
+    },
+    "crates/yunxi-base/src/config/context.rs": {
+      "tests": 0,
+      "total": 108
+    },
+    "crates/yunxi-base/src/config/contracts.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-base/src/config/defaults.rs": {
+      "tests": 0,
+      "total": 503
+    },
+    "crates/yunxi-base/src/config/display.rs": {
+      "tests": 0,
+      "total": 181
+    },
+    "crates/yunxi-base/src/config/feature_catalog.rs": {
+      "tests": 481,
+      "total": 996
+    },
+    "crates/yunxi-base/src/config/io.rs": {
+      "tests": 0,
+      "total": 581
+    },
+    "crates/yunxi-base/src/config/memory.rs": {
+      "tests": 0,
+      "total": 89
+    },
+    "crates/yunxi-base/src/config/mod.rs": {
+      "tests": 7,
+      "total": 631
+    },
+    "crates/yunxi-base/src/config/paths.rs": {
+      "tests": 0,
+      "total": 114
+    },
+    "crates/yunxi-base/src/config/persona_lane.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "crates/yunxi-base/src/config/persona_manifest.rs": {
+      "tests": 178,
+      "total": 456
+    },
+    "crates/yunxi-base/src/config/persona_paths.rs": {
+      "tests": 0,
+      "total": 421
+    },
+    "crates/yunxi-base/src/config/platform.rs": {
+      "tests": 0,
+      "total": 969
+    },
+    "crates/yunxi-base/src/config/platform_ops.rs": {
+      "tests": 0,
+      "total": 340
+    },
+    "crates/yunxi-base/src/config/platform_plugins/mod.rs": {
+      "tests": 0,
+      "total": 272
+    },
+    "crates/yunxi-base/src/config/platform_plugins/qq.rs": {
+      "tests": 0,
+      "total": 376
+    },
+    "crates/yunxi-base/src/config/platform_plugins/real_context.rs": {
+      "tests": 0,
+      "total": 995
+    },
+    "crates/yunxi-base/src/config/pool_ref.rs": {
+      "tests": 0,
+      "total": 274
+    },
+    "crates/yunxi-base/src/config/pool_ref/test_support.rs": {
+      "tests": 0,
+      "total": 13
+    },
+    "crates/yunxi-base/src/config/provider.rs": {
+      "tests": 0,
+      "total": 1005
+    },
+    "crates/yunxi-base/src/config/provider/test_support.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-base/src/config/provider_ops.rs": {
+      "tests": 0,
+      "total": 782
+    },
+    "crates/yunxi-base/src/config/provider_ops/test_support.rs": {
+      "tests": 0,
+      "total": 33
+    },
+    "crates/yunxi-base/src/config/scaling_probe.rs": {
+      "tests": 0,
+      "total": 51
+    },
+    "crates/yunxi-base/src/config/subsystems.rs": {
+      "tests": 85,
+      "total": 223
+    },
+    "crates/yunxi-base/src/config/subsystems/test_support.rs": {
+      "tests": 0,
+      "total": 30
+    },
+    "crates/yunxi-base/src/config/tests/defaults.rs": {
+      "tests": 0,
+      "total": 369
+    },
+    "crates/yunxi-base/src/config/tests/mod.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-base/src/config/tests/paths.rs": {
+      "tests": 0,
+      "total": 339
+    },
+    "crates/yunxi-base/src/config/tests/platform.rs": {
+      "tests": 0,
+      "total": 1414
+    },
+    "crates/yunxi-base/src/config/tests/plugins.rs": {
+      "tests": 0,
+      "total": 470
+    },
+    "crates/yunxi-base/src/config/tests/provider.rs": {
+      "tests": 0,
+      "total": 1347
+    },
+    "crates/yunxi-base/src/config/tests/shared.rs": {
+      "tests": 0,
+      "total": 66
+    },
+    "crates/yunxi-base/src/config/tool_plugins.rs": {
+      "tests": 36,
+      "total": 759
+    },
+    "crates/yunxi-base/src/config/voice.rs": {
+      "tests": 0,
+      "total": 369
+    },
+    "crates/yunxi-base/src/default_models.rs": {
+      "tests": 0,
+      "total": 7
+    },
+    "crates/yunxi-base/src/durations.rs": {
+      "tests": 31,
+      "total": 110
+    },
+    "crates/yunxi-base/src/embedding/local.rs": {
+      "tests": 67,
+      "total": 302
+    },
+    "crates/yunxi-base/src/embedding/manifest.rs": {
+      "tests": 50,
+      "total": 222
+    },
+    "crates/yunxi-base/src/embedding/manifest/test_support.rs": {
+      "tests": 0,
+      "total": 5
+    },
+    "crates/yunxi-base/src/embedding/mod.rs": {
+      "tests": 6,
+      "total": 154
+    },
+    "crates/yunxi-base/src/embedding/remote.rs": {
+      "tests": 0,
+      "total": 73
+    },
+    "crates/yunxi-base/src/embedding/tests.rs": {
+      "tests": 0,
+      "total": 200
+    },
+    "crates/yunxi-base/src/embedding/vectors.rs": {
+      "tests": 0,
+      "total": 77
+    },
+    "crates/yunxi-base/src/embedding/worker.rs": {
+      "tests": 0,
+      "total": 595
+    },
+    "crates/yunxi-base/src/embedding/worker/test_support.rs": {
+      "tests": 0,
+      "total": 24
+    },
+    "crates/yunxi-base/src/host_info.rs": {
+      "tests": 98,
+      "total": 307
+    },
+    "crates/yunxi-base/src/host_ports/cross_session.rs": {
+      "tests": 0,
+      "total": 66
+    },
+    "crates/yunxi-base/src/host_ports/host_grants.rs": {
+      "tests": 25,
+      "total": 94
+    },
+    "crates/yunxi-base/src/host_ports/host_query.rs": {
+      "tests": 117,
+      "total": 287
+    },
+    "crates/yunxi-base/src/host_ports/live_turn.rs": {
+      "tests": 13,
+      "total": 54
+    },
+    "crates/yunxi-base/src/host_ports/mod.rs": {
+      "tests": 0,
+      "total": 40
+    },
+    "crates/yunxi-base/src/host_ports/ports.rs": {
+      "tests": 66,
+      "total": 232
+    },
+    "crates/yunxi-base/src/host_ports/subagent.rs": {
+      "tests": 0,
+      "total": 93
+    },
+    "crates/yunxi-base/src/host_ports/turn_restrictions.rs": {
+      "tests": 115,
+      "total": 260
+    },
+    "crates/yunxi-base/src/http_response.rs": {
+      "tests": 0,
+      "total": 51
+    },
+    "crates/yunxi-base/src/i18n.rs": {
+      "tests": 103,
+      "total": 239
+    },
+    "crates/yunxi-base/src/json_extract.rs": {
+      "tests": 45,
+      "total": 90
+    },
+    "crates/yunxi-base/src/lib.rs": {
+      "tests": 0,
+      "total": 63
+    },
+    "crates/yunxi-base/src/logging.rs": {
+      "tests": 43,
+      "total": 163
+    },
+    "crates/yunxi-base/src/media_mime.rs": {
+      "tests": 0,
+      "total": 33
+    },
+    "crates/yunxi-base/src/memory_types.rs": {
+      "tests": 0,
+      "total": 25
+    },
+    "crates/yunxi-base/src/models_cache/api.rs": {
+      "tests": 0,
+      "total": 246
+    },
+    "crates/yunxi-base/src/models_cache/lookup.rs": {
+      "tests": 0,
+      "total": 339
+    },
+    "crates/yunxi-base/src/models_cache/mod.rs": {
+      "tests": 79,
+      "total": 562
+    },
+    "crates/yunxi-base/src/models_cache/provider_api.rs": {
+      "tests": 0,
+      "total": 104
+    },
+    "crates/yunxi-base/src/models_cache/selection.rs": {
+      "tests": 18,
+      "total": 390
+    },
+    "crates/yunxi-base/src/notify.rs": {
+      "tests": 96,
+      "total": 402
+    },
+    "crates/yunxi-base/src/orphan_guard.rs": {
+      "tests": 0,
+      "total": 136
+    },
+    "crates/yunxi-base/src/paths/home_layout.rs": {
+      "tests": 0,
+      "total": 297
+    },
+    "crates/yunxi-base/src/paths/legacy_migration.rs": {
+      "tests": 0,
+      "total": 815
+    },
+    "crates/yunxi-base/src/paths/legacy_migration/test_support.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "crates/yunxi-base/src/paths/mod.rs": {
+      "tests": 38,
+      "total": 826
+    },
+    "crates/yunxi-base/src/paths/resource_migration.rs": {
+      "tests": 0,
+      "total": 466
+    },
+    "crates/yunxi-base/src/paths/resource_migration/test_support.rs": {
+      "tests": 0,
+      "total": 15
+    },
+    "crates/yunxi-base/src/paths/resources.rs": {
+      "tests": 137,
+      "total": 336
+    },
+    "crates/yunxi-base/src/paths/search_path.rs": {
+      "tests": 92,
+      "total": 215
+    },
+    "crates/yunxi-base/src/paths/tests/home.rs": {
+      "tests": 0,
+      "total": 231
+    },
+    "crates/yunxi-base/src/paths/tests/legacy.rs": {
+      "tests": 0,
+      "total": 562
+    },
+    "crates/yunxi-base/src/paths/tests/mod.rs": {
+      "tests": 0,
+      "total": 8
+    },
+    "crates/yunxi-base/src/paths/tests/resource.rs": {
+      "tests": 0,
+      "total": 292
+    },
+    "crates/yunxi-base/src/paths/tests/runtime_dir.rs": {
+      "tests": 0,
+      "total": 45
+    },
+    "crates/yunxi-base/src/paths/tests/shared.rs": {
+      "tests": 0,
+      "total": 24
+    },
+    "crates/yunxi-base/src/persona_lane.rs": {
+      "tests": 0,
+      "total": 69
+    },
+    "crates/yunxi-base/src/platform_types.rs": {
+      "tests": 0,
+      "total": 624
+    },
+    "crates/yunxi-base/src/platform_types/test_support.rs": {
+      "tests": 0,
+      "total": 17
+    },
+    "crates/yunxi-base/src/process.rs": {
+      "tests": 26,
+      "total": 94
+    },
+    "crates/yunxi-base/src/prompts.rs": {
+      "tests": 0,
+      "total": 35
+    },
+    "crates/yunxi-base/src/provider_catalog/cli.rs": {
+      "tests": 106,
+      "total": 295
+    },
+    "crates/yunxi-base/src/provider_catalog/http.rs": {
+      "tests": 0,
+      "total": 50
+    },
+    "crates/yunxi-base/src/provider_catalog/mod.rs": {
+      "tests": 0,
+      "total": 75
+    },
+    "crates/yunxi-base/src/provider_url.rs": {
+      "tests": 16,
+      "total": 31
+    },
+    "crates/yunxi-base/src/question.rs": {
+      "tests": 116,
+      "total": 470
+    },
+    "crates/yunxi-base/src/random_id.rs": {
+      "tests": 0,
+      "total": 24
+    },
+    "crates/yunxi-base/src/sandbox/backend.rs": {
+      "tests": 13,
+      "total": 60
+    },
+    "crates/yunxi-base/src/sandbox/linux.rs": {
+      "tests": 0,
+      "total": 166
+    },
+    "crates/yunxi-base/src/sandbox/macos.rs": {
+      "tests": 69,
+      "total": 221
+    },
+    "crates/yunxi-base/src/sandbox/mod.rs": {
+      "tests": 10,
+      "total": 345
+    },
+    "crates/yunxi-base/src/sandbox/test_support.rs": {
+      "tests": 0,
+      "total": 24
+    },
+    "crates/yunxi-base/src/sandbox/tests.rs": {
+      "tests": 0,
+      "total": 276
+    },
+    "crates/yunxi-base/src/sandbox/tests/distribution_sandbox.rs": {
+      "tests": 0,
+      "total": 193
+    },
+    "crates/yunxi-base/src/sandbox/unsupported.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-base/src/shell/bash.rs": {
+      "tests": 75,
+      "total": 189
+    },
+    "crates/yunxi-base/src/shell/fish.rs": {
+      "tests": 164,
+      "total": 521
+    },
+    "crates/yunxi-base/src/shell/locate.rs": {
+      "tests": 19,
+      "total": 114
+    },
+    "crates/yunxi-base/src/shell/mod.rs": {
+      "tests": 316,
+      "total": 1045
+    },
+    "crates/yunxi-base/src/shell/startup.rs": {
+      "tests": 79,
+      "total": 194
+    },
+    "crates/yunxi-base/src/shell/test_support.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-base/src/shell/zsh.rs": {
+      "tests": 87,
+      "total": 212
+    },
+    "crates/yunxi-base/src/terminal/chafa.rs": {
+      "tests": 69,
+      "total": 329
+    },
+    "crates/yunxi-base/src/terminal/chrome.rs": {
+      "tests": 169,
+      "total": 1191
+    },
+    "crates/yunxi-base/src/terminal/herdr.rs": {
+      "tests": 41,
+      "total": 107
+    },
+    "crates/yunxi-base/src/terminal/kitty.rs": {
+      "tests": 186,
+      "total": 671
+    },
+    "crates/yunxi-base/src/terminal/mod.rs": {
+      "tests": 12,
+      "total": 123
+    },
+    "crates/yunxi-base/src/terminal/palette.rs": {
+      "tests": 33,
+      "total": 322
+    },
+    "crates/yunxi-base/src/terminal/starfield.rs": {
+      "tests": 45,
+      "total": 323
+    },
+    "crates/yunxi-base/src/terminal/text.rs": {
+      "tests": 0,
+      "total": 356
+    },
+    "crates/yunxi-base/src/token_counter.rs": {
+      "tests": 0,
+      "total": 347
+    },
+    "crates/yunxi-base/src/token_estimate.rs": {
+      "tests": 229,
+      "total": 280
+    },
+    "crates/yunxi-base/src/tool_names.rs": {
+      "tests": 39,
+      "total": 118
+    },
+    "crates/yunxi-base/src/workspace.rs": {
+      "tests": 101,
+      "total": 411
+    },
+    "crates/yunxi-core/src/alarm.rs": {
+      "tests": 94,
+      "total": 365
+    },
+    "crates/yunxi-core/src/args.rs": {
+      "tests": 0,
+      "total": 35
+    },
+    "crates/yunxi-core/src/companion_context.rs": {
+      "tests": 66,
+      "total": 303
+    },
+    "crates/yunxi-core/src/ipc/frames.rs": {
+      "tests": 210,
+      "total": 376
+    },
+    "crates/yunxi-core/src/ipc/launch.rs": {
+      "tests": 0,
+      "total": 374
+    },
+    "crates/yunxi-core/src/ipc/lifecycle.rs": {
+      "tests": 0,
+      "total": 722
+    },
+    "crates/yunxi-core/src/ipc/mod.rs": {
+      "tests": 606,
+      "total": 643
+    },
+    "crates/yunxi-core/src/ipc/protocol.rs": {
+      "tests": 0,
+      "total": 587
+    },
+    "crates/yunxi-core/src/ledger/books.rs": {
+      "tests": 0,
+      "total": 548
+    },
+    "crates/yunxi-core/src/ledger/books/test_support.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "crates/yunxi-core/src/ledger/categories.rs": {
+      "tests": 0,
+      "total": 255
+    },
+    "crates/yunxi-core/src/ledger/csv.rs": {
+      "tests": 0,
+      "total": 259
+    },
+    "crates/yunxi-core/src/ledger/entries.rs": {
+      "tests": 0,
+      "total": 466
+    },
+    "crates/yunxi-core/src/ledger/mod.rs": {
+      "tests": 4,
+      "total": 196
+    },
+    "crates/yunxi-core/src/ledger/money.rs": {
+      "tests": 0,
+      "total": 203
+    },
+    "crates/yunxi-core/src/ledger/rates.rs": {
+      "tests": 0,
+      "total": 248
+    },
+    "crates/yunxi-core/src/ledger/schema.rs": {
+      "tests": 0,
+      "total": 243
+    },
+    "crates/yunxi-core/src/ledger/stats.rs": {
+      "tests": 0,
+      "total": 439
+    },
+    "crates/yunxi-core/src/ledger/tests/csv.rs": {
+      "tests": 0,
+      "total": 266
+    },
+    "crates/yunxi-core/src/ledger/tests/entries.rs": {
+      "tests": 0,
+      "total": 462
+    },
+    "crates/yunxi-core/src/ledger/tests/mod.rs": {
+      "tests": 0,
+      "total": 282
+    },
+    "crates/yunxi-core/src/ledger/tests/money.rs": {
+      "tests": 0,
+      "total": 102
+    },
+    "crates/yunxi-core/src/ledger/tests/stats.rs": {
+      "tests": 0,
+      "total": 355
+    },
+    "crates/yunxi-core/src/ledger/types.rs": {
+      "tests": 0,
+      "total": 311
+    },
+    "crates/yunxi-core/src/lib.rs": {
+      "tests": 0,
+      "total": 17
+    },
+    "crates/yunxi-core/src/llm/cache_break.rs": {
+      "tests": 156,
+      "total": 322
+    },
+    "crates/yunxi-core/src/llm/cache_log.rs": {
+      "tests": 131,
+      "total": 387
+    },
+    "crates/yunxi-core/src/llm/cache_prefix.rs": {
+      "tests": 104,
+      "total": 346
+    },
+    "crates/yunxi-core/src/llm/mod.rs": {
+      "tests": 108,
+      "total": 686
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/anthropic.rs": {
+      "tests": 0,
+      "total": 451
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/antigravity/mod.rs": {
+      "tests": 17,
+      "total": 540
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/antigravity/pool.rs": {
+      "tests": 189,
+      "total": 465
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/antigravity/setup.rs": {
+      "tests": 67,
+      "total": 312
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/antigravity/stream.rs": {
+      "tests": 71,
+      "total": 631
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/builder.rs": {
+      "tests": 0,
+      "total": 579
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/chat.rs": {
+      "tests": 0,
+      "total": 825
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/chat_consume.rs": {
+      "tests": 0,
+      "total": 521
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/claude_code/mod.rs": {
+      "tests": 0,
+      "total": 348
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/claude_code/stream.rs": {
+      "tests": 0,
+      "total": 581
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/cli_relay/mod.rs": {
+      "tests": 67,
+      "total": 429
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/cli_relay/payload.rs": {
+      "tests": 119,
+      "total": 428
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/cli_relay/process.rs": {
+      "tests": 0,
+      "total": 401
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/cli_relay/session.rs": {
+      "tests": 338,
+      "total": 740
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/codebuddy/mod.rs": {
+      "tests": 0,
+      "total": 239
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/codex/mod.rs": {
+      "tests": 99,
+      "total": 603
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/codex/stream.rs": {
+      "tests": 33,
+      "total": 525
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/dsml.rs": {
+      "tests": 0,
+      "total": 249
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/endpoints.rs": {
+      "tests": 124,
+      "total": 550
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/endpoints/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/errors.rs": {
+      "tests": 41,
+      "total": 641
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/errors/test_support.rs": {
+      "tests": 0,
+      "total": 8
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/lower.rs": {
+      "tests": 0,
+      "total": 459
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/mod.rs": {
+      "tests": 27,
+      "total": 210
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/protocol.rs": {
+      "tests": 0,
+      "total": 699
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/sse/accumulator.rs": {
+      "tests": 0,
+      "total": 433
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/sse/anthropic.rs": {
+      "tests": 0,
+      "total": 311
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/sse/mod.rs": {
+      "tests": 0,
+      "total": 409
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/sse/responses.rs": {
+      "tests": 0,
+      "total": 387
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/anthropic.rs": {
+      "tests": 0,
+      "total": 481
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/antigravity.rs": {
+      "tests": 0,
+      "total": 607
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/chat_stream.rs": {
+      "tests": 0,
+      "total": 569
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/claude_code.rs": {
+      "tests": 0,
+      "total": 489
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/codebuddy.rs": {
+      "tests": 0,
+      "total": 211
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/codex.rs": {
+      "tests": 0,
+      "total": 279
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/endpoint_retry.rs": {
+      "tests": 0,
+      "total": 480
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/error_text.rs": {
+      "tests": 0,
+      "total": 155
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/extra_body.rs": {
+      "tests": 0,
+      "total": 23
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/failover.rs": {
+      "tests": 0,
+      "total": 755
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/failure_classes.rs": {
+      "tests": 0,
+      "total": 216
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/mod.rs": {
+      "tests": 0,
+      "total": 23
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/responses.rs": {
+      "tests": 0,
+      "total": 728
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/shared.rs": {
+      "tests": 0,
+      "total": 253
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/thinking.rs": {
+      "tests": 0,
+      "total": 545
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/tier_pool.rs": {
+      "tests": 0,
+      "total": 138
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/zen_headers.rs": {
+      "tests": 0,
+      "total": 289
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/tests/zen_tools.rs": {
+      "tests": 0,
+      "total": 207
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/variants.rs": {
+      "tests": 0,
+      "total": 302
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/wire.rs": {
+      "tests": 0,
+      "total": 481
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/zen_headers.rs": {
+      "tests": 0,
+      "total": 134
+    },
+    "crates/yunxi-core/src/llm/openai_compatible/zen_tools.rs": {
+      "tests": 0,
+      "total": 177
+    },
+    "crates/yunxi-core/src/llm/provider_capabilities.rs": {
+      "tests": 15,
+      "total": 88
+    },
+    "crates/yunxi-core/src/llm/request_log.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "crates/yunxi-core/src/llm/request_shape.rs": {
+      "tests": 67,
+      "total": 157
+    },
+    "crates/yunxi-core/src/memory/association.rs": {
+      "tests": 0,
+      "total": 144
+    },
+    "crates/yunxi-core/src/memory/browse.rs": {
+      "tests": 0,
+      "total": 612
+    },
+    "crates/yunxi-core/src/memory/dedup.rs": {
+      "tests": 39,
+      "total": 443
+    },
+    "crates/yunxi-core/src/memory/evicted.rs": {
+      "tests": 0,
+      "total": 399
+    },
+    "crates/yunxi-core/src/memory/lifecycle.rs": {
+      "tests": 0,
+      "total": 292
+    },
+    "crates/yunxi-core/src/memory/mod.rs": {
+      "tests": 4,
+      "total": 493
+    },
+    "crates/yunxi-core/src/memory/organizer.rs": {
+      "tests": 180,
+      "total": 554
+    },
+    "crates/yunxi-core/src/memory/recall.rs": {
+      "tests": 0,
+      "total": 664
+    },
+    "crates/yunxi-core/src/memory/schema.rs": {
+      "tests": 0,
+      "total": 659
+    },
+    "crates/yunxi-core/src/memory/search.rs": {
+      "tests": 0,
+      "total": 304
+    },
+    "crates/yunxi-core/src/memory/semantic.rs": {
+      "tests": 0,
+      "total": 405
+    },
+    "crates/yunxi-core/src/memory/tests/access.rs": {
+      "tests": 0,
+      "total": 420
+    },
+    "crates/yunxi-core/src/memory/tests/association.rs": {
+      "tests": 0,
+      "total": 109
+    },
+    "crates/yunxi-core/src/memory/tests/browse.rs": {
+      "tests": 0,
+      "total": 295
+    },
+    "crates/yunxi-core/src/memory/tests/dedup.rs": {
+      "tests": 0,
+      "total": 251
+    },
+    "crates/yunxi-core/src/memory/tests/diary.rs": {
+      "tests": 0,
+      "total": 137
+    },
+    "crates/yunxi-core/src/memory/tests/lifecycle.rs": {
+      "tests": 0,
+      "total": 306
+    },
+    "crates/yunxi-core/src/memory/tests/mod.rs": {
+      "tests": 0,
+      "total": 14
+    },
+    "crates/yunxi-core/src/memory/tests/ranking.rs": {
+      "tests": 0,
+      "total": 148
+    },
+    "crates/yunxi-core/src/memory/tests/reset.rs": {
+      "tests": 0,
+      "total": 231
+    },
+    "crates/yunxi-core/src/memory/tests/semantic.rs": {
+      "tests": 0,
+      "total": 223
+    },
+    "crates/yunxi-core/src/memory/tests/shared.rs": {
+      "tests": 0,
+      "total": 73
+    },
+    "crates/yunxi-core/src/memory/tests/store.rs": {
+      "tests": 0,
+      "total": 367
+    },
+    "crates/yunxi-core/src/memory/validate.rs": {
+      "tests": 0,
+      "total": 483
+    },
+    "crates/yunxi-core/src/memory/write.rs": {
+      "tests": 0,
+      "total": 846
+    },
+    "crates/yunxi-core/src/memory/write/test_support.rs": {
+      "tests": 0,
+      "total": 79
+    },
+    "crates/yunxi-core/src/persona_hint.rs": {
+      "tests": 176,
+      "total": 518
+    },
+    "crates/yunxi-core/src/persona_source.rs": {
+      "tests": 211,
+      "total": 528
+    },
+    "crates/yunxi-core/src/skills/draft/install.rs": {
+      "tests": 0,
+      "total": 376
+    },
+    "crates/yunxi-core/src/skills/draft/mod.rs": {
+      "tests": 0,
+      "total": 748
+    },
+    "crates/yunxi-core/src/skills/manifest.rs": {
+      "tests": 24,
+      "total": 418
+    },
+    "crates/yunxi-core/src/skills/mod.rs": {
+      "tests": 617,
+      "total": 963
+    },
+    "crates/yunxi-core/src/slash_commands.rs": {
+      "tests": 22,
+      "total": 602
+    },
+    "crates/yunxi-core/src/state/accounts.rs": {
+      "tests": 49,
+      "total": 295
+    },
+    "crates/yunxi-core/src/state/accounts/test_support.rs": {
+      "tests": 0,
+      "total": 39
+    },
+    "crates/yunxi-core/src/state/assets.rs": {
+      "tests": 0,
+      "total": 431
+    },
+    "crates/yunxi-core/src/state/assets/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-core/src/state/conversation_db/accounts.rs": {
+      "tests": 0,
+      "total": 285
+    },
+    "crates/yunxi-core/src/state/conversation_db/accounts/test_support.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-core/src/state/conversation_db/attachments.rs": {
+      "tests": 0,
+      "total": 459
+    },
+    "crates/yunxi-core/src/state/conversation_db/attachments/test_support.rs": {
+      "tests": 0,
+      "total": 17
+    },
+    "crates/yunxi-core/src/state/conversation_db/cache_breaks.rs": {
+      "tests": 0,
+      "total": 92
+    },
+    "crates/yunxi-core/src/state/conversation_db/goals.rs": {
+      "tests": 0,
+      "total": 517
+    },
+    "crates/yunxi-core/src/state/conversation_db/held_reports.rs": {
+      "tests": 0,
+      "total": 86
+    },
+    "crates/yunxi-core/src/state/conversation_db/history.rs": {
+      "tests": 0,
+      "total": 856
+    },
+    "crates/yunxi-core/src/state/conversation_db/history/test_support.rs": {
+      "tests": 0,
+      "total": 24
+    },
+    "crates/yunxi-core/src/state/conversation_db/inline_media.rs": {
+      "tests": 0,
+      "total": 60
+    },
+    "crates/yunxi-core/src/state/conversation_db/mod.rs": {
+      "tests": 0,
+      "total": 706
+    },
+    "crates/yunxi-core/src/state/conversation_db/open.rs": {
+      "tests": 4,
+      "total": 280
+    },
+    "crates/yunxi-core/src/state/conversation_db/open/tests.rs": {
+      "tests": 336,
+      "total": 346
+    },
+    "crates/yunxi-core/src/state/conversation_db/pages.rs": {
+      "tests": 0,
+      "total": 366
+    },
+    "crates/yunxi-core/src/state/conversation_db/platform.rs": {
+      "tests": 0,
+      "total": 721
+    },
+    "crates/yunxi-core/src/state/conversation_db/platform/test_support.rs": {
+      "tests": 0,
+      "total": 132
+    },
+    "crates/yunxi-core/src/state/conversation_db/profile.rs": {
+      "tests": 0,
+      "total": 588
+    },
+    "crates/yunxi-core/src/state/conversation_db/queue/consume.rs": {
+      "tests": 0,
+      "total": 499
+    },
+    "crates/yunxi-core/src/state/conversation_db/queue/consume/test_support.rs": {
+      "tests": 0,
+      "total": 34
+    },
+    "crates/yunxi-core/src/state/conversation_db/queue/mod.rs": {
+      "tests": 0,
+      "total": 153
+    },
+    "crates/yunxi-core/src/state/conversation_db/queue/redo.rs": {
+      "tests": 0,
+      "total": 554
+    },
+    "crates/yunxi-core/src/state/conversation_db/restart.rs": {
+      "tests": 0,
+      "total": 200
+    },
+    "crates/yunxi-core/src/state/conversation_db/rows.rs": {
+      "tests": 0,
+      "total": 726
+    },
+    "crates/yunxi-core/src/state/conversation_db/session_state.rs": {
+      "tests": 0,
+      "total": 232
+    },
+    "crates/yunxi-core/src/state/conversation_db/sessions.rs": {
+      "tests": 0,
+      "total": 927
+    },
+    "crates/yunxi-core/src/state/conversation_db/sessions/test_support.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-core/src/state/conversation_db/shared_files.rs": {
+      "tests": 0,
+      "total": 104
+    },
+    "crates/yunxi-core/src/state/conversation_db/sponsors.rs": {
+      "tests": 0,
+      "total": 343
+    },
+    "crates/yunxi-core/src/state/conversation_db/sweep.rs": {
+      "tests": 0,
+      "total": 47
+    },
+    "crates/yunxi-core/src/state/conversation_db/test_support.rs": {
+      "tests": 0,
+      "total": 18
+    },
+    "crates/yunxi-core/src/state/conversation_db/turns.rs": {
+      "tests": 0,
+      "total": 423
+    },
+    "crates/yunxi-core/src/state/conversation_db/turns/journal.rs": {
+      "tests": 0,
+      "total": 208
+    },
+    "crates/yunxi-core/src/state/conversation_db/turns/metrics.rs": {
+      "tests": 0,
+      "total": 177
+    },
+    "crates/yunxi-core/src/state/conversation_db/turns/running.rs": {
+      "tests": 0,
+      "total": 205
+    },
+    "crates/yunxi-core/src/state/conversation_db/turns/test_support.rs": {
+      "tests": 0,
+      "total": 21
+    },
+    "crates/yunxi-core/src/state/conversation_db/types.rs": {
+      "tests": 0,
+      "total": 706
+    },
+    "crates/yunxi-core/src/state/cross_session.rs": {
+      "tests": 31,
+      "total": 118
+    },
+    "crates/yunxi-core/src/state/history.rs": {
+      "tests": 0,
+      "total": 483
+    },
+    "crates/yunxi-core/src/state/history/test_support.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-core/src/state/job_report.rs": {
+      "tests": 42,
+      "total": 125
+    },
+    "crates/yunxi-core/src/state/migrations/baseline.rs": {
+      "tests": 0,
+      "total": 694
+    },
+    "crates/yunxi-core/src/state/migrations/columns.rs": {
+      "tests": 0,
+      "total": 387
+    },
+    "crates/yunxi-core/src/state/migrations/mod.rs": {
+      "tests": 4,
+      "total": 344
+    },
+    "crates/yunxi-core/src/state/migrations/named.rs": {
+      "tests": 55,
+      "total": 254
+    },
+    "crates/yunxi-core/src/state/migrations/tests.rs": {
+      "tests": 0,
+      "total": 517
+    },
+    "crates/yunxi-core/src/state/mod.rs": {
+      "tests": 4,
+      "total": 691
+    },
+    "crates/yunxi-core/src/state/queue.rs": {
+      "tests": 0,
+      "total": 190
+    },
+    "crates/yunxi-core/src/state/queue/test_support.rs": {
+      "tests": 0,
+      "total": 43
+    },
+    "crates/yunxi-core/src/state/service_restart.rs": {
+      "tests": 117,
+      "total": 266
+    },
+    "crates/yunxi-core/src/state/session_state.rs": {
+      "tests": 0,
+      "total": 202
+    },
+    "crates/yunxi-core/src/state/sessions.rs": {
+      "tests": 0,
+      "total": 574
+    },
+    "crates/yunxi-core/src/state/sessions/test_support.rs": {
+      "tests": 0,
+      "total": 62
+    },
+    "crates/yunxi-core/src/state/shared_files.rs": {
+      "tests": 139,
+      "total": 404
+    },
+    "crates/yunxi-core/src/state/tests/accounts.rs": {
+      "tests": 0,
+      "total": 123
+    },
+    "crates/yunxi-core/src/state/tests/assets.rs": {
+      "tests": 0,
+      "total": 261
+    },
+    "crates/yunxi-core/src/state/tests/cache_breaks.rs": {
+      "tests": 0,
+      "total": 71
+    },
+    "crates/yunxi-core/src/state/tests/compact.rs": {
+      "tests": 0,
+      "total": 667
+    },
+    "crates/yunxi-core/src/state/tests/context_anchor.rs": {
+      "tests": 0,
+      "total": 191
+    },
+    "crates/yunxi-core/src/state/tests/goals.rs": {
+      "tests": 0,
+      "total": 220
+    },
+    "crates/yunxi-core/src/state/tests/interrupted_replay.rs": {
+      "tests": 0,
+      "total": 228
+    },
+    "crates/yunxi-core/src/state/tests/mod.rs": {
+      "tests": 0,
+      "total": 25
+    },
+    "crates/yunxi-core/src/state/tests/pages.rs": {
+      "tests": 0,
+      "total": 250
+    },
+    "crates/yunxi-core/src/state/tests/platform.rs": {
+      "tests": 0,
+      "total": 469
+    },
+    "crates/yunxi-core/src/state/tests/profile.rs": {
+      "tests": 0,
+      "total": 296
+    },
+    "crates/yunxi-core/src/state/tests/queue.rs": {
+      "tests": 0,
+      "total": 400
+    },
+    "crates/yunxi-core/src/state/tests/redo.rs": {
+      "tests": 0,
+      "total": 306
+    },
+    "crates/yunxi-core/src/state/tests/replay_text.rs": {
+      "tests": 0,
+      "total": 176
+    },
+    "crates/yunxi-core/src/state/tests/restart.rs": {
+      "tests": 0,
+      "total": 195
+    },
+    "crates/yunxi-core/src/state/tests/session_state.rs": {
+      "tests": 0,
+      "total": 181
+    },
+    "crates/yunxi-core/src/state/tests/sessions.rs": {
+      "tests": 0,
+      "total": 852
+    },
+    "crates/yunxi-core/src/state/tests/shared.rs": {
+      "tests": 0,
+      "total": 92
+    },
+    "crates/yunxi-core/src/state/tests/sponsors.rs": {
+      "tests": 0,
+      "total": 141
+    },
+    "crates/yunxi-core/src/state/tests/turns.rs": {
+      "tests": 0,
+      "total": 1281
+    },
+    "crates/yunxi-core/src/state/turns.rs": {
+      "tests": 0,
+      "total": 402
+    },
+    "crates/yunxi-core/src/state/turns/test_support.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-core/src/state/usage.rs": {
+      "tests": 13,
+      "total": 160
+    },
+    "crates/yunxi-core/src/state/usage/db.rs": {
+      "tests": 0,
+      "total": 329
+    },
+    "crates/yunxi-core/src/state/usage/legacy.rs": {
+      "tests": 0,
+      "total": 120
+    },
+    "crates/yunxi-core/src/state/usage/probes.rs": {
+      "tests": 0,
+      "total": 197
+    },
+    "crates/yunxi-core/src/state/usage/stats.rs": {
+      "tests": 0,
+      "total": 366
+    },
+    "crates/yunxi-core/src/state/usage/test_support.rs": {
+      "tests": 0,
+      "total": 31
+    },
+    "crates/yunxi-core/src/state/usage/tests.rs": {
+      "tests": 0,
+      "total": 332
+    },
+    "crates/yunxi-core/src/state/usage_ops.rs": {
+      "tests": 0,
+      "total": 157
+    },
+    "crates/yunxi-engine/src/agent/compact.rs": {
+      "tests": 108,
+      "total": 1161
+    },
+    "crates/yunxi-engine/src/agent/compact_analysis.rs": {
+      "tests": 0,
+      "total": 177
+    },
+    "crates/yunxi-engine/src/agent/compact_extras.rs": {
+      "tests": 0,
+      "total": 529
+    },
+    "crates/yunxi-engine/src/agent/compact_structure.rs": {
+      "tests": 0,
+      "total": 54
+    },
+    "crates/yunxi-engine/src/agent/compact_transcript.rs": {
+      "tests": 0,
+      "total": 236
+    },
+    "crates/yunxi-engine/src/agent/context.rs": {
+      "tests": 128,
+      "total": 779
+    },
+    "crates/yunxi-engine/src/agent/context_meter.rs": {
+      "tests": 0,
+      "total": 102
+    },
+    "crates/yunxi-engine/src/agent/control.rs": {
+      "tests": 0,
+      "total": 433
+    },
+    "crates/yunxi-engine/src/agent/conversation.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-engine/src/agent/describe.rs": {
+      "tests": 0,
+      "total": 87
+    },
+    "crates/yunxi-engine/src/agent/history.rs": {
+      "tests": 0,
+      "total": 484
+    },
+    "crates/yunxi-engine/src/agent/images.rs": {
+      "tests": 0,
+      "total": 410
+    },
+    "crates/yunxi-engine/src/agent/input.rs": {
+      "tests": 0,
+      "total": 463
+    },
+    "crates/yunxi-engine/src/agent/instruction_source.rs": {
+      "tests": 0,
+      "total": 219
+    },
+    "crates/yunxi-engine/src/agent/interrupted_replay.rs": {
+      "tests": 0,
+      "total": 376
+    },
+    "crates/yunxi-engine/src/agent/journal.rs": {
+      "tests": 0,
+      "total": 420
+    },
+    "crates/yunxi-engine/src/agent/mod.rs": {
+      "tests": 4,
+      "total": 662
+    },
+    "crates/yunxi-engine/src/agent/overflow.rs": {
+      "tests": 0,
+      "total": 109
+    },
+    "crates/yunxi-engine/src/agent/platform_port.rs": {
+      "tests": 0,
+      "total": 25
+    },
+    "crates/yunxi-engine/src/agent/prompt.rs": {
+      "tests": 0,
+      "total": 249
+    },
+    "crates/yunxi-engine/src/agent/pruning.rs": {
+      "tests": 0,
+      "total": 352
+    },
+    "crates/yunxi-engine/src/agent/reasoning.rs": {
+      "tests": 0,
+      "total": 310
+    },
+    "crates/yunxi-engine/src/agent/reasoning/test_support.rs": {
+      "tests": 0,
+      "total": 41
+    },
+    "crates/yunxi-engine/src/agent/reports.rs": {
+      "tests": 0,
+      "total": 281
+    },
+    "crates/yunxi-engine/src/agent/setup.rs": {
+      "tests": 0,
+      "total": 737
+    },
+    "crates/yunxi-engine/src/agent/setup/test_support.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "crates/yunxi-engine/src/agent/tests/artifacts.rs": {
+      "tests": 0,
+      "total": 175
+    },
+    "crates/yunxi-engine/src/agent/tests/compact_analysis.rs": {
+      "tests": 0,
+      "total": 159
+    },
+    "crates/yunxi-engine/src/agent/tests/compact_extras.rs": {
+      "tests": 0,
+      "total": 499
+    },
+    "crates/yunxi-engine/src/agent/tests/compact_structure.rs": {
+      "tests": 0,
+      "total": 221
+    },
+    "crates/yunxi-engine/src/agent/tests/compact_transcript.rs": {
+      "tests": 0,
+      "total": 242
+    },
+    "crates/yunxi-engine/src/agent/tests/context.rs": {
+      "tests": 0,
+      "total": 1460
+    },
+    "crates/yunxi-engine/src/agent/tests/context_meter.rs": {
+      "tests": 0,
+      "total": 95
+    },
+    "crates/yunxi-engine/src/agent/tests/input.rs": {
+      "tests": 0,
+      "total": 75
+    },
+    "crates/yunxi-engine/src/agent/tests/instruction_source.rs": {
+      "tests": 0,
+      "total": 106
+    },
+    "crates/yunxi-engine/src/agent/tests/mod.rs": {
+      "tests": 0,
+      "total": 31
+    },
+    "crates/yunxi-engine/src/agent/tests/overflow_recovery.rs": {
+      "tests": 0,
+      "total": 132
+    },
+    "crates/yunxi-engine/src/agent/tests/prompt.rs": {
+      "tests": 0,
+      "total": 773
+    },
+    "crates/yunxi-engine/src/agent/tests/queue_journal.rs": {
+      "tests": 0,
+      "total": 918
+    },
+    "crates/yunxi-engine/src/agent/tests/queued_compact.rs": {
+      "tests": 0,
+      "total": 218
+    },
+    "crates/yunxi-engine/src/agent/tests/reasoning.rs": {
+      "tests": 0,
+      "total": 288
+    },
+    "crates/yunxi-engine/src/agent/tests/remote_tools.rs": {
+      "tests": 0,
+      "total": 71
+    },
+    "crates/yunxi-engine/src/agent/tests/replay_prefix.rs": {
+      "tests": 0,
+      "total": 644
+    },
+    "crates/yunxi-engine/src/agent/tests/request_shape.rs": {
+      "tests": 0,
+      "total": 174
+    },
+    "crates/yunxi-engine/src/agent/tests/restart.rs": {
+      "tests": 0,
+      "total": 98
+    },
+    "crates/yunxi-engine/src/agent/tests/session_usage.rs": {
+      "tests": 0,
+      "total": 145
+    },
+    "crates/yunxi-engine/src/agent/tests/shared.rs": {
+      "tests": 0,
+      "total": 194
+    },
+    "crates/yunxi-engine/src/agent/tests/stream.rs": {
+      "tests": 0,
+      "total": 876
+    },
+    "crates/yunxi-engine/src/agent/tests/subsystems.rs": {
+      "tests": 0,
+      "total": 76
+    },
+    "crates/yunxi-engine/src/agent/tests/tool_batches.rs": {
+      "tests": 0,
+      "total": 207
+    },
+    "crates/yunxi-engine/src/agent/tests/tool_face_cache.rs": {
+      "tests": 0,
+      "total": 230
+    },
+    "crates/yunxi-engine/src/agent/tests/turn_finish.rs": {
+      "tests": 0,
+      "total": 88
+    },
+    "crates/yunxi-engine/src/agent/tests/vision.rs": {
+      "tests": 0,
+      "total": 739
+    },
+    "crates/yunxi-engine/src/agent/tool_report.rs": {
+      "tests": 0,
+      "total": 677
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/catalog_refresh.rs": {
+      "tests": 0,
+      "total": 99
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/finish.rs": {
+      "tests": 0,
+      "total": 275
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/mod.rs": {
+      "tests": 0,
+      "total": 391
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/model_round.rs": {
+      "tests": 0,
+      "total": 113
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/overflow_recovery.rs": {
+      "tests": 0,
+      "total": 115
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/parallel.rs": {
+      "tests": 0,
+      "total": 289
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/queue.rs": {
+      "tests": 0,
+      "total": 199
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/queued_compact.rs": {
+      "tests": 0,
+      "total": 119
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/redo.rs": {
+      "tests": 0,
+      "total": 198
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/repeat_gate.rs": {
+      "tests": 83,
+      "total": 154
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/round_request.rs": {
+      "tests": 0,
+      "total": 47
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/round_state.rs": {
+      "tests": 0,
+      "total": 60
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/stream.rs": {
+      "tests": 0,
+      "total": 265
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/subagent_feed.rs": {
+      "tests": 0,
+      "total": 79
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/tool_call.rs": {
+      "tests": 0,
+      "total": 409
+    },
+    "crates/yunxi-engine/src/agent/turn_loop/tool_exec.rs": {
+      "tests": 0,
+      "total": 269
+    },
+    "crates/yunxi-engine/src/agent/turn_state.rs": {
+      "tests": 0,
+      "total": 138
+    },
+    "crates/yunxi-engine/src/default_kb.rs": {
+      "tests": 83,
+      "total": 667
+    },
+    "crates/yunxi-engine/src/lib.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-engine/src/tools/alarm.rs": {
+      "tests": 0,
+      "total": 190
+    },
+    "crates/yunxi-engine/src/tools/apply_patch/hunks.rs": {
+      "tests": 0,
+      "total": 377
+    },
+    "crates/yunxi-engine/src/tools/apply_patch/mod.rs": {
+      "tests": 4,
+      "total": 471
+    },
+    "crates/yunxi-engine/src/tools/apply_patch/parse.rs": {
+      "tests": 0,
+      "total": 211
+    },
+    "crates/yunxi-engine/src/tools/apply_patch/test_support.rs": {
+      "tests": 4,
+      "total": 25
+    },
+    "crates/yunxi-engine/src/tools/apply_patch/tests.rs": {
+      "tests": 0,
+      "total": 422
+    },
+    "crates/yunxi-engine/src/tools/archlinux/aur_review.rs": {
+      "tests": 68,
+      "total": 581
+    },
+    "crates/yunxi-engine/src/tools/archlinux/mod.rs": {
+      "tests": 58,
+      "total": 869
+    },
+    "crates/yunxi-engine/src/tools/artifact.rs": {
+      "tests": 160,
+      "total": 357
+    },
+    "crates/yunxi-engine/src/tools/artifact/test_support.rs": {
+      "tests": 0,
+      "total": 103
+    },
+    "crates/yunxi-engine/src/tools/ask_question.rs": {
+      "tests": 0,
+      "total": 13
+    },
+    "crates/yunxi-engine/src/tools/builtin_plugins.rs": {
+      "tests": 19,
+      "total": 174
+    },
+    "crates/yunxi-engine/src/tools/command_guard.rs": {
+      "tests": 146,
+      "total": 349
+    },
+    "crates/yunxi-engine/src/tools/compose.rs": {
+      "tests": 0,
+      "total": 65
+    },
+    "crates/yunxi-engine/src/tools/compose_core.rs": {
+      "tests": 0,
+      "total": 55
+    },
+    "crates/yunxi-engine/src/tools/compose_providers.rs": {
+      "tests": 0,
+      "total": 30
+    },
+    "crates/yunxi-engine/src/tools/compose_tests.rs": {
+      "tests": 0,
+      "total": 49
+    },
+    "crates/yunxi-engine/src/tools/cross_hints.rs": {
+      "tests": 76,
+      "total": 144
+    },
+    "crates/yunxi-engine/src/tools/cross_session.rs": {
+      "tests": 98,
+      "total": 225
+    },
+    "crates/yunxi-engine/src/tools/default_tools/command.rs": {
+      "tests": 0,
+      "total": 430
+    },
+    "crates/yunxi-engine/src/tools/default_tools/command/test_support.rs": {
+      "tests": 0,
+      "total": 14
+    },
+    "crates/yunxi-engine/src/tools/default_tools/files.rs": {
+      "tests": 0,
+      "total": 310
+    },
+    "crates/yunxi-engine/src/tools/default_tools/mod.rs": {
+      "tests": 423,
+      "total": 781
+    },
+    "crates/yunxi-engine/src/tools/exchange_rate.rs": {
+      "tests": 0,
+      "total": 54
+    },
+    "crates/yunxi-engine/src/tools/goal/command.rs": {
+      "tests": 0,
+      "total": 181
+    },
+    "crates/yunxi-engine/src/tools/goal/mod.rs": {
+      "tests": 0,
+      "total": 268
+    },
+    "crates/yunxi-engine/src/tools/goal/prompt.rs": {
+      "tests": 0,
+      "total": 106
+    },
+    "crates/yunxi-engine/src/tools/goal/runtime.rs": {
+      "tests": 0,
+      "total": 130
+    },
+    "crates/yunxi-engine/src/tools/html_conversion.rs": {
+      "tests": 103,
+      "total": 380
+    },
+    "crates/yunxi-engine/src/tools/image_generation.rs": {
+      "tests": 156,
+      "total": 688
+    },
+    "crates/yunxi-engine/src/tools/jobs/ledger.rs": {
+      "tests": 0,
+      "total": 157
+    },
+    "crates/yunxi-engine/src/tools/jobs/mod.rs": {
+      "tests": 30,
+      "total": 882
+    },
+    "crates/yunxi-engine/src/tools/jobs/output.rs": {
+      "tests": 135,
+      "total": 418
+    },
+    "crates/yunxi-engine/src/tools/jobs/tests/lifecycle.rs": {
+      "tests": 0,
+      "total": 203
+    },
+    "crates/yunxi-engine/src/tools/jobs/tests/mod.rs": {
+      "tests": 0,
+      "total": 6
+    },
+    "crates/yunxi-engine/src/tools/jobs/tests/output.rs": {
+      "tests": 0,
+      "total": 141
+    },
+    "crates/yunxi-engine/src/tools/jobs/tests/shared.rs": {
+      "tests": 0,
+      "total": 55
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/dashboard.rs": {
+      "tests": 289,
+      "total": 632
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/dashboard/test_support.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/files.rs": {
+      "tests": 0,
+      "total": 487
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/index.rs": {
+      "tests": 164,
+      "total": 845
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/mod.rs": {
+      "tests": 694,
+      "total": 912
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/search.rs": {
+      "tests": 0,
+      "total": 289
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/store.rs": {
+      "tests": 0,
+      "total": 207
+    },
+    "crates/yunxi-engine/src/tools/knowledge_base/store/test_support.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-engine/src/tools/ledger/add.rs": {
+      "tests": 0,
+      "total": 240
+    },
+    "crates/yunxi-engine/src/tools/ledger/manage.rs": {
+      "tests": 0,
+      "total": 198
+    },
+    "crates/yunxi-engine/src/tools/ledger/mod.rs": {
+      "tests": 4,
+      "total": 226
+    },
+    "crates/yunxi-engine/src/tools/ledger/query.rs": {
+      "tests": 0,
+      "total": 211
+    },
+    "crates/yunxi-engine/src/tools/ledger/tests.rs": {
+      "tests": 0,
+      "total": 448
+    },
+    "crates/yunxi-engine/src/tools/line_diff.rs": {
+      "tests": 93,
+      "total": 240
+    },
+    "crates/yunxi-engine/src/tools/load_tools.rs": {
+      "tests": 215,
+      "total": 386
+    },
+    "crates/yunxi-engine/src/tools/mcp/connection.rs": {
+      "tests": 0,
+      "total": 447
+    },
+    "crates/yunxi-engine/src/tools/mcp/instructions.rs": {
+      "tests": 0,
+      "total": 70
+    },
+    "crates/yunxi-engine/src/tools/mcp/listing.rs": {
+      "tests": 0,
+      "total": 239
+    },
+    "crates/yunxi-engine/src/tools/mcp/mod.rs": {
+      "tests": 12,
+      "total": 110
+    },
+    "crates/yunxi-engine/src/tools/mcp/pool.rs": {
+      "tests": 6,
+      "total": 397
+    },
+    "crates/yunxi-engine/src/tools/mcp/pool/test_support.rs": {
+      "tests": 0,
+      "total": 30
+    },
+    "crates/yunxi-engine/src/tools/mcp/protocol.rs": {
+      "tests": 0,
+      "total": 251
+    },
+    "crates/yunxi-engine/src/tools/mcp/protocol_tests.rs": {
+      "tests": 0,
+      "total": 129
+    },
+    "crates/yunxi-engine/src/tools/mcp/result_tests.rs": {
+      "tests": 0,
+      "total": 98
+    },
+    "crates/yunxi-engine/src/tools/mcp/runtime.rs": {
+      "tests": 0,
+      "total": 54
+    },
+    "crates/yunxi-engine/src/tools/mcp/scope.rs": {
+      "tests": 0,
+      "total": 83
+    },
+    "crates/yunxi-engine/src/tools/mcp/tests.rs": {
+      "tests": 0,
+      "total": 835
+    },
+    "crates/yunxi-engine/src/tools/memes/crud.rs": {
+      "tests": 0,
+      "total": 482
+    },
+    "crates/yunxi-engine/src/tools/memes/dashboard.rs": {
+      "tests": 126,
+      "total": 457
+    },
+    "crates/yunxi-engine/src/tools/memes/library.rs": {
+      "tests": 0,
+      "total": 466
+    },
+    "crates/yunxi-engine/src/tools/memes/mod.rs": {
+      "tests": 620,
+      "total": 895
+    },
+    "crates/yunxi-engine/src/tools/memes/semantic.rs": {
+      "tests": 0,
+      "total": 226
+    },
+    "crates/yunxi-engine/src/tools/memes/validate.rs": {
+      "tests": 0,
+      "total": 434
+    },
+    "crates/yunxi-engine/src/tools/memory.rs": {
+      "tests": 95,
+      "total": 456
+    },
+    "crates/yunxi-engine/src/tools/mod.rs": {
+      "tests": 40,
+      "total": 502
+    },
+    "crates/yunxi-engine/src/tools/net_guard.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "crates/yunxi-engine/src/tools/patch_preview.rs": {
+      "tests": 55,
+      "total": 274
+    },
+    "crates/yunxi-engine/src/tools/platform_outreach.rs": {
+      "tests": 355,
+      "total": 826
+    },
+    "crates/yunxi-engine/src/tools/readable_names.rs": {
+      "tests": 25,
+      "total": 263
+    },
+    "crates/yunxi-engine/src/tools/registry/lazy.rs": {
+      "tests": 41,
+      "total": 212
+    },
+    "crates/yunxi-engine/src/tools/registry/lazy/test_support.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-engine/src/tools/registry/mod.rs": {
+      "tests": 491,
+      "total": 1090
+    },
+    "crates/yunxi-engine/src/tools/registry/spec.rs": {
+      "tests": 26,
+      "total": 446
+    },
+    "crates/yunxi-engine/src/tools/registry/spec/test_support.rs": {
+      "tests": 0,
+      "total": 11
+    },
+    "crates/yunxi-engine/src/tools/registry/test_support.rs": {
+      "tests": 0,
+      "total": 26
+    },
+    "crates/yunxi-engine/src/tools/relay_tests.rs": {
+      "tests": 0,
+      "total": 162
+    },
+    "crates/yunxi-engine/src/tools/repeat_reminder.rs": {
+      "tests": 77,
+      "total": 191
+    },
+    "crates/yunxi-engine/src/tools/scripts/dashboard.rs": {
+      "tests": 0,
+      "total": 344
+    },
+    "crates/yunxi-engine/src/tools/scripts/header.rs": {
+      "tests": 0,
+      "total": 365
+    },
+    "crates/yunxi-engine/src/tools/scripts/header/test_support.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-engine/src/tools/scripts/index.rs": {
+      "tests": 0,
+      "total": 972
+    },
+    "crates/yunxi-engine/src/tools/scripts/index/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-engine/src/tools/scripts/manage.rs": {
+      "tests": 0,
+      "total": 557
+    },
+    "crates/yunxi-engine/src/tools/scripts/mod.rs": {
+      "tests": 4,
+      "total": 334
+    },
+    "crates/yunxi-engine/src/tools/scripts/refresh.rs": {
+      "tests": 196,
+      "total": 316
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/bundled.rs": {
+      "tests": 0,
+      "total": 275
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/dashboard.rs": {
+      "tests": 0,
+      "total": 232
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/header.rs": {
+      "tests": 0,
+      "total": 253
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/host_access.rs": {
+      "tests": 0,
+      "total": 52
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/index.rs": {
+      "tests": 0,
+      "total": 767
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/manage.rs": {
+      "tests": 0,
+      "total": 610
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/mod.rs": {
+      "tests": 0,
+      "total": 32
+    },
+    "crates/yunxi-engine/src/tools/scripts/tests/run.rs": {
+      "tests": 0,
+      "total": 236
+    },
+    "crates/yunxi-engine/src/tools/session_scope.rs": {
+      "tests": 0,
+      "total": 69
+    },
+    "crates/yunxi-engine/src/tools/session_store.rs": {
+      "tests": 0,
+      "total": 17
+    },
+    "crates/yunxi-engine/src/tools/shape_tests.rs": {
+      "tests": 0,
+      "total": 69
+    },
+    "crates/yunxi-engine/src/tools/share_file.rs": {
+      "tests": 0,
+      "total": 145
+    },
+    "crates/yunxi-engine/src/tools/skills.rs": {
+      "tests": 146,
+      "total": 492
+    },
+    "crates/yunxi-engine/src/tools/subagent/audit.rs": {
+      "tests": 0,
+      "total": 194
+    },
+    "crates/yunxi-engine/src/tools/subagent/background.rs": {
+      "tests": 0,
+      "total": 135
+    },
+    "crates/yunxi-engine/src/tools/subagent/log.rs": {
+      "tests": 4,
+      "total": 371
+    },
+    "crates/yunxi-engine/src/tools/subagent/mod.rs": {
+      "tests": 4,
+      "total": 717
+    },
+    "crates/yunxi-engine/src/tools/subagent/protocol.rs": {
+      "tests": 0,
+      "total": 169
+    },
+    "crates/yunxi-engine/src/tools/subagent/slots.rs": {
+      "tests": 0,
+      "total": 39
+    },
+    "crates/yunxi-engine/src/tools/subagent/status.rs": {
+      "tests": 0,
+      "total": 196
+    },
+    "crates/yunxi-engine/src/tools/subagent/tests.rs": {
+      "tests": 0,
+      "total": 570
+    },
+    "crates/yunxi-engine/src/tools/subagent_runner.rs": {
+      "tests": 112,
+      "total": 896
+    },
+    "crates/yunxi-engine/src/tools/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-engine/src/tools/tests.rs": {
+      "tests": 0,
+      "total": 655
+    },
+    "crates/yunxi-engine/src/tools/tier_schema_probe.rs": {
+      "tests": 0,
+      "total": 221
+    },
+    "crates/yunxi-engine/src/tools/todowrite.rs": {
+      "tests": 121,
+      "total": 505
+    },
+    "crates/yunxi-engine/src/tools/tool_descriptions.rs": {
+      "tests": 0,
+      "total": 117
+    },
+    "crates/yunxi-engine/src/tools/tool_descriptions/test_support.rs": {
+      "tests": 0,
+      "total": 23
+    },
+    "crates/yunxi-engine/src/tools/tool_display.rs": {
+      "tests": 0,
+      "total": 454
+    },
+    "crates/yunxi-engine/src/tools/usage_query.rs": {
+      "tests": 149,
+      "total": 420
+    },
+    "crates/yunxi-engine/src/tools/vision/inline.rs": {
+      "tests": 94,
+      "total": 178
+    },
+    "crates/yunxi-engine/src/tools/vision/mod.rs": {
+      "tests": 4,
+      "total": 839
+    },
+    "crates/yunxi-engine/src/tools/vision/print.rs": {
+      "tests": 89,
+      "total": 553
+    },
+    "crates/yunxi-engine/src/tools/vision/print/test_support.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-engine/src/tools/vision/reference.rs": {
+      "tests": 65,
+      "total": 409
+    },
+    "crates/yunxi-engine/src/tools/vision/register.rs": {
+      "tests": 0,
+      "total": 139
+    },
+    "crates/yunxi-engine/src/tools/vision/tests.rs": {
+      "tests": 547,
+      "total": 553
+    },
+    "crates/yunxi-engine/src/tools/voice_chat.rs": {
+      "tests": 0,
+      "total": 27
+    },
+    "crates/yunxi-engine/src/tools/voice_speak.rs": {
+      "tests": 0,
+      "total": 45
+    },
+    "crates/yunxi-engine/src/tools/web/api_search.rs": {
+      "tests": 0,
+      "total": 626
+    },
+    "crates/yunxi-engine/src/tools/web/html_search.rs": {
+      "tests": 61,
+      "total": 846
+    },
+    "crates/yunxi-engine/src/tools/web/mod.rs": {
+      "tests": 138,
+      "total": 535
+    },
+    "crates/yunxi-engine/src/tools/web/scheduler.rs": {
+      "tests": 0,
+      "total": 290
+    },
+    "crates/yunxi-engine/src/tools/web_images/download.rs": {
+      "tests": 0,
+      "total": 712
+    },
+    "crates/yunxi-engine/src/tools/web_images/mod.rs": {
+      "tests": 454,
+      "total": 737
+    },
+    "crates/yunxi-engine/src/tools/web_images/providers.rs": {
+      "tests": 0,
+      "total": 672
+    },
+    "crates/yunxi-engine/src/tools/web_images/ranking.rs": {
+      "tests": 0,
+      "total": 254
+    },
+    "crates/yunxi-engine/src/transfer/export.rs": {
+      "tests": 0,
+      "total": 456
+    },
+    "crates/yunxi-engine/src/transfer/fixups.rs": {
+      "tests": 94,
+      "total": 235
+    },
+    "crates/yunxi-engine/src/transfer/import.rs": {
+      "tests": 42,
+      "total": 1256
+    },
+    "crates/yunxi-engine/src/transfer/manifest.rs": {
+      "tests": 0,
+      "total": 63
+    },
+    "crates/yunxi-engine/src/transfer/mod.rs": {
+      "tests": 1560,
+      "total": 1569
+    },
+    "crates/yunxi-engine/src/transfer/registry.rs": {
+      "tests": 0,
+      "total": 617
+    },
+    "crates/yunxi-engine/src/voice/cues.rs": {
+      "tests": 0,
+      "total": 110
+    },
+    "crates/yunxi-engine/src/voice/e2e_tests.rs": {
+      "tests": 0,
+      "total": 425
+    },
+    "crates/yunxi-engine/src/voice/keywords.rs": {
+      "tests": 111,
+      "total": 665
+    },
+    "crates/yunxi-engine/src/voice/mic.rs": {
+      "tests": 36,
+      "total": 452
+    },
+    "crates/yunxi-engine/src/voice/mod.rs": {
+      "tests": 40,
+      "total": 251
+    },
+    "crates/yunxi-engine/src/voice/models.rs": {
+      "tests": 0,
+      "total": 141
+    },
+    "crates/yunxi-engine/src/voice/pipeline.rs": {
+      "tests": 59,
+      "total": 726
+    },
+    "crates/yunxi-engine/src/voice/speaker.rs": {
+      "tests": 0,
+      "total": 109
+    },
+    "crates/yunxi-engine/src/voice/stt.rs": {
+      "tests": 14,
+      "total": 178
+    },
+    "crates/yunxi-engine/src/voice/worker.rs": {
+      "tests": 124,
+      "total": 697
+    },
+    "crates/yunxi-hosts/src/daemon.rs": {
+      "tests": 0,
+      "total": 47
+    },
+    "crates/yunxi-hosts/src/lib.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-hosts/src/platforms/access_control.rs": {
+      "tests": 0,
+      "total": 118
+    },
+    "crates/yunxi-hosts/src/platforms/activity.rs": {
+      "tests": 0,
+      "total": 307
+    },
+    "crates/yunxi-hosts/src/platforms/assets.rs": {
+      "tests": 11,
+      "total": 180
+    },
+    "crates/yunxi-hosts/src/platforms/avatar.rs": {
+      "tests": 50,
+      "total": 146
+    },
+    "crates/yunxi-hosts/src/platforms/background_send.rs": {
+      "tests": 0,
+      "total": 145
+    },
+    "crates/yunxi-hosts/src/platforms/commands.rs": {
+      "tests": 185,
+      "total": 399
+    },
+    "crates/yunxi-hosts/src/platforms/file_reader.rs": {
+      "tests": 64,
+      "total": 336
+    },
+    "crates/yunxi-hosts/src/platforms/inflight.rs": {
+      "tests": 17,
+      "total": 87
+    },
+    "crates/yunxi-hosts/src/platforms/live_turns.rs": {
+      "tests": 0,
+      "total": 80
+    },
+    "crates/yunxi-hosts/src/platforms/logging.rs": {
+      "tests": 0,
+      "total": 297
+    },
+    "crates/yunxi-hosts/src/platforms/mod.rs": {
+      "tests": 7,
+      "total": 253
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/active_turn.rs": {
+      "tests": 0,
+      "total": 142
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/adapter.rs": {
+      "tests": 0,
+      "total": 676
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/admission.rs": {
+      "tests": 0,
+      "total": 372
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/builtin_commands.rs": {
+      "tests": 0,
+      "total": 473
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/caches.rs": {
+      "tests": 0,
+      "total": 297
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/connection.rs": {
+      "tests": 0,
+      "total": 771
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/dispatch.rs": {
+      "tests": 7,
+      "total": 745
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/dispatch/test_support.rs": {
+      "tests": 0,
+      "total": 23
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/files.rs": {
+      "tests": 0,
+      "total": 361
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/forward.rs": {
+      "tests": 0,
+      "total": 284
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/group_join.rs": {
+      "tests": 0,
+      "total": 582
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/held_reports.rs": {
+      "tests": 37,
+      "total": 234
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/identity.rs": {
+      "tests": 7,
+      "total": 452
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/identity/test_support.rs": {
+      "tests": 0,
+      "total": 14
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/images.rs": {
+      "tests": 0,
+      "total": 242
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/inbound.rs": {
+      "tests": 0,
+      "total": 996
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/mod.rs": {
+      "tests": 4,
+      "total": 140
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/notices.rs": {
+      "tests": 0,
+      "total": 362
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/outbound.rs": {
+      "tests": 13,
+      "total": 425
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/proactive.rs": {
+      "tests": 29,
+      "total": 279
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/send.rs": {
+      "tests": 0,
+      "total": 526
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/admission.rs": {
+      "tests": 0,
+      "total": 785
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/connection.rs": {
+      "tests": 0,
+      "total": 317
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/delivery.rs": {
+      "tests": 0,
+      "total": 1086
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/files.rs": {
+      "tests": 0,
+      "total": 153
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/forward.rs": {
+      "tests": 0,
+      "total": 258
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/identity.rs": {
+      "tests": 0,
+      "total": 445
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/mod.rs": {
+      "tests": 0,
+      "total": 18
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/notices.rs": {
+      "tests": 0,
+      "total": 292
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/parsing.rs": {
+      "tests": 0,
+      "total": 351
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/receipt_recall.rs": {
+      "tests": 0,
+      "total": 98
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/requests.rs": {
+      "tests": 0,
+      "total": 403
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/shared.rs": {
+      "tests": 0,
+      "total": 148
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/tests/turn.rs": {
+      "tests": 0,
+      "total": 768
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/turn.rs": {
+      "tests": 0,
+      "total": 720
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/undelivered.rs": {
+      "tests": 0,
+      "total": 90
+    },
+    "crates/yunxi-hosts/src/platforms/onebot/voice_inbound.rs": {
+      "tests": 0,
+      "total": 137
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/access_manager.rs": {
+      "tests": 298,
+      "total": 771
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/group_management/args.rs": {
+      "tests": 0,
+      "total": 284
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/group_management/dashboard.rs": {
+      "tests": 0,
+      "total": 51
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/group_management/mod.rs": {
+      "tests": 315,
+      "total": 1071
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/group_management/records.rs": {
+      "tests": 32,
+      "total": 618
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/meme_collector.rs": {
+      "tests": 20,
+      "total": 507
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/dashboard.rs": {
+      "tests": 0,
+      "total": 445
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/mod.rs": {
+      "tests": 157,
+      "total": 662
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/mod.rs": {
+      "tests": 7,
+      "total": 359
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/query.rs": {
+      "tests": 0,
+      "total": 525
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/schema.rs": {
+      "tests": 0,
+      "total": 333
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/test_support.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/tests/mod.rs": {
+      "tests": 0,
+      "total": 7
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/tests/query.rs": {
+      "tests": 0,
+      "total": 331
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/tests/sanitize.rs": {
+      "tests": 0,
+      "total": 371
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/tests/shared.rs": {
+      "tests": 0,
+      "total": 36
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/tests/write.rs": {
+      "tests": 0,
+      "total": 376
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/types.rs": {
+      "tests": 4,
+      "total": 369
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/types/test_support.rs": {
+      "tests": 0,
+      "total": 17
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/store/write.rs": {
+      "tests": 0,
+      "total": 565
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/tools/args.rs": {
+      "tests": 0,
+      "total": 354
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/tools/delete.rs": {
+      "tests": 0,
+      "total": 149
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_history/tools/mod.rs": {
+      "tests": 298,
+      "total": 961
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/message_recall.rs": {
+      "tests": 181,
+      "total": 936
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/mod.rs": {
+      "tests": 100,
+      "total": 920
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/active_judgement_skip.rs": {
+      "tests": 330,
+      "total": 676
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/affection/dashboard.rs": {
+      "tests": 0,
+      "total": 256
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/affection/logging.rs": {
+      "tests": 0,
+      "total": 287
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/affection/mod.rs": {
+      "tests": 129,
+      "total": 996
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/affection/parse.rs": {
+      "tests": 0,
+      "total": 183
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/affection/scoring.rs": {
+      "tests": 0,
+      "total": 153
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/decision_log.rs": {
+      "tests": 0,
+      "total": 453
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/emotion/mod.rs": {
+      "tests": 191,
+      "total": 902
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/history.rs": {
+      "tests": 0,
+      "total": 391
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/inject.rs": {
+      "tests": 0,
+      "total": 1001
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/judge.rs": {
+      "tests": 264,
+      "total": 940
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/mod.rs": {
+      "tests": 6,
+      "total": 567
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/pending.rs": {
+      "tests": 0,
+      "total": 361
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/restraint.rs": {
+      "tests": 0,
+      "total": 80
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/runtime.rs": {
+      "tests": 0,
+      "total": 299
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/targeting.rs": {
+      "tests": 0,
+      "total": 750
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/history.rs": {
+      "tests": 0,
+      "total": 534
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/mod.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/reaction.rs": {
+      "tests": 0,
+      "total": 203
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/restraint.rs": {
+      "tests": 0,
+      "total": 94
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/runtime.rs": {
+      "tests": 0,
+      "total": 179
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/shared.rs": {
+      "tests": 0,
+      "total": 191
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/subsystem_gate.rs": {
+      "tests": 0,
+      "total": 122
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/supersession.rs": {
+      "tests": 0,
+      "total": 189
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/targeting.rs": {
+      "tests": 0,
+      "total": 181
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/real_context/tests/trigger.rs": {
+      "tests": 0,
+      "total": 842
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/columns.rs": {
+      "tests": 0,
+      "total": 379
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/fonts.rs": {
+      "tests": 24,
+      "total": 115
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/html.rs": {
+      "tests": 0,
+      "total": 185
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/layout.rs": {
+      "tests": 0,
+      "total": 761
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/links.rs": {
+      "tests": 0,
+      "total": 62
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/markdown.rs": {
+      "tests": 0,
+      "total": 645
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/mod.rs": {
+      "tests": 10,
+      "total": 416
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/paint.rs": {
+      "tests": 17,
+      "total": 783
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/table_width.rs": {
+      "tests": 72,
+      "total": 220
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/test_support.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/tests/columns.rs": {
+      "tests": 0,
+      "total": 125
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/tests/content.rs": {
+      "tests": 0,
+      "total": 698
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/tests/html.rs": {
+      "tests": 0,
+      "total": 67
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/tests/layout.rs": {
+      "tests": 0,
+      "total": 239
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/tests/mod.rs": {
+      "tests": 0,
+      "total": 8
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/tests/shared.rs": {
+      "tests": 0,
+      "total": 36
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/renderer/worker.rs": {
+      "tests": 0,
+      "total": 433
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/mod.rs": {
+      "tests": 4,
+      "total": 502
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/settings.rs": {
+      "tests": 0,
+      "total": 330
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/tests/mod.rs": {
+      "tests": 0,
+      "total": 7
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/tests/modes.rs": {
+      "tests": 0,
+      "total": 361
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/tests/overrides.rs": {
+      "tests": 0,
+      "total": 60
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/tests/shared.rs": {
+      "tests": 0,
+      "total": 71
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/reply_processor/tests/text.rs": {
+      "tests": 0,
+      "total": 69
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/scheduled_messages/mod.rs": {
+      "tests": 37,
+      "total": 195
+    },
+    "crates/yunxi-hosts/src/platforms/plugins/scheduled_messages/schedule.rs": {
+      "tests": 89,
+      "total": 179
+    },
+    "crates/yunxi-hosts/src/platforms/render_tool.rs": {
+      "tests": 212,
+      "total": 403
+    },
+    "crates/yunxi-hosts/src/platforms/reply.rs": {
+      "tests": 150,
+      "total": 798
+    },
+    "crates/yunxi-hosts/src/platforms/scheduling.rs": {
+      "tests": 0,
+      "total": 449
+    },
+    "crates/yunxi-hosts/src/platforms/sponsor_fx.rs": {
+      "tests": 22,
+      "total": 115
+    },
+    "crates/yunxi-hosts/src/platforms/sponsor_tool.rs": {
+      "tests": 60,
+      "total": 416
+    },
+    "crates/yunxi-hosts/src/platforms/test_support.rs": {
+      "tests": 0,
+      "total": 14
+    },
+    "crates/yunxi-hosts/src/platforms/tests/activity.rs": {
+      "tests": 0,
+      "total": 104
+    },
+    "crates/yunxi-hosts/src/platforms/tests/background_send.rs": {
+      "tests": 0,
+      "total": 121
+    },
+    "crates/yunxi-hosts/src/platforms/tests/logging.rs": {
+      "tests": 0,
+      "total": 122
+    },
+    "crates/yunxi-hosts/src/platforms/tests/mod.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-hosts/src/platforms/tests/reply.rs": {
+      "tests": 0,
+      "total": 865
+    },
+    "crates/yunxi-hosts/src/platforms/tests/scheduling.rs": {
+      "tests": 0,
+      "total": 464
+    },
+    "crates/yunxi-hosts/src/platforms/tests/shared.rs": {
+      "tests": 0,
+      "total": 227
+    },
+    "crates/yunxi-hosts/src/platforms/tests/tools.rs": {
+      "tests": 0,
+      "total": 442
+    },
+    "crates/yunxi-hosts/src/platforms/tool.rs": {
+      "tests": 48,
+      "total": 640
+    },
+    "crates/yunxi-hosts/src/platforms/tool_context.rs": {
+      "tests": 0,
+      "total": 43
+    },
+    "crates/yunxi-hosts/src/platforms/turn_context.rs": {
+      "tests": 11,
+      "total": 1046
+    },
+    "crates/yunxi-hosts/src/platforms/turn_context/test_support.rs": {
+      "tests": 0,
+      "total": 23
+    },
+    "crates/yunxi-hosts/src/platforms/turn_order.rs": {
+      "tests": 0,
+      "total": 144
+    },
+    "crates/yunxi-hosts/src/platforms/turn_ownership.rs": {
+      "tests": 0,
+      "total": 24
+    },
+    "crates/yunxi-hosts/src/platforms/turn_run.rs": {
+      "tests": 40,
+      "total": 408
+    },
+    "crates/yunxi-hosts/src/render/agent_events.rs": {
+      "tests": 0,
+      "total": 109
+    },
+    "crates/yunxi-hosts/src/render/blocks.rs": {
+      "tests": 0,
+      "total": 398
+    },
+    "crates/yunxi-hosts/src/render/code.rs": {
+      "tests": 0,
+      "total": 356
+    },
+    "crates/yunxi-hosts/src/render/command.rs": {
+      "tests": 4,
+      "total": 879
+    },
+    "crates/yunxi-hosts/src/render/command/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-hosts/src/render/diagram_style.rs": {
+      "tests": 0,
+      "total": 67
+    },
+    "crates/yunxi-hosts/src/render/link.rs": {
+      "tests": 0,
+      "total": 193
+    },
+    "crates/yunxi-hosts/src/render/live_area.rs": {
+      "tests": 60,
+      "total": 357
+    },
+    "crates/yunxi-hosts/src/render/markdown.rs": {
+      "tests": 0,
+      "total": 728
+    },
+    "crates/yunxi-hosts/src/render/math/mod.rs": {
+      "tests": 243,
+      "total": 862
+    },
+    "crates/yunxi-hosts/src/render/math/raster.rs": {
+      "tests": 7,
+      "total": 389
+    },
+    "crates/yunxi-hosts/src/render/math/raster/test_support.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "crates/yunxi-hosts/src/render/math/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-hosts/src/render/math/unicode.rs": {
+      "tests": 0,
+      "total": 295
+    },
+    "crates/yunxi-hosts/src/render/mermaid.rs": {
+      "tests": 392,
+      "total": 1045
+    },
+    "crates/yunxi-hosts/src/render/mod.rs": {
+      "tests": 4,
+      "total": 151
+    },
+    "crates/yunxi-hosts/src/render/patch.rs": {
+      "tests": 0,
+      "total": 354
+    },
+    "crates/yunxi-hosts/src/render/stream/event_clock.rs": {
+      "tests": 0,
+      "total": 30
+    },
+    "crates/yunxi-hosts/src/render/stream/mod.rs": {
+      "tests": 0,
+      "total": 915
+    },
+    "crates/yunxi-hosts/src/render/stream/reasoning_phase.rs": {
+      "tests": 0,
+      "total": 539
+    },
+    "crates/yunxi-hosts/src/render/stream/reply_tail.rs": {
+      "tests": 0,
+      "total": 179
+    },
+    "crates/yunxi-hosts/src/render/stream/surface.rs": {
+      "tests": 0,
+      "total": 112
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/cross_session.rs": {
+      "tests": 0,
+      "total": 134
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/glyphs.rs": {
+      "tests": 0,
+      "total": 149
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/job_report.rs": {
+      "tests": 0,
+      "total": 55
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/live.rs": {
+      "tests": 0,
+      "total": 748
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/mod.rs": {
+      "tests": 4,
+      "total": 1157
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/question.rs": {
+      "tests": 0,
+      "total": 146
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/stall.rs": {
+      "tests": 0,
+      "total": 66
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/subagent.rs": {
+      "tests": 0,
+      "total": 91
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/test_support.rs": {
+      "tests": 0,
+      "total": 16
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/thought_rows.rs": {
+      "tests": 0,
+      "total": 136
+    },
+    "crates/yunxi-hosts/src/render/stream/timeline/turn_end.rs": {
+      "tests": 68,
+      "total": 199
+    },
+    "crates/yunxi-hosts/src/render/stream/tool_summary.rs": {
+      "tests": 0,
+      "total": 855
+    },
+    "crates/yunxi-hosts/src/render/style.rs": {
+      "tests": 0,
+      "total": 52
+    },
+    "crates/yunxi-hosts/src/render/table.rs": {
+      "tests": 0,
+      "total": 369
+    },
+    "crates/yunxi-hosts/src/render/tests/command.rs": {
+      "tests": 0,
+      "total": 413
+    },
+    "crates/yunxi-hosts/src/render/tests/command_step.rs": {
+      "tests": 0,
+      "total": 111
+    },
+    "crates/yunxi-hosts/src/render/tests/cross_session.rs": {
+      "tests": 0,
+      "total": 157
+    },
+    "crates/yunxi-hosts/src/render/tests/diagram_style.rs": {
+      "tests": 0,
+      "total": 121
+    },
+    "crates/yunxi-hosts/src/render/tests/event_clock.rs": {
+      "tests": 0,
+      "total": 134
+    },
+    "crates/yunxi-hosts/src/render/tests/golden.rs": {
+      "tests": 0,
+      "total": 452
+    },
+    "crates/yunxi-hosts/src/render/tests/markdown.rs": {
+      "tests": 0,
+      "total": 322
+    },
+    "crates/yunxi-hosts/src/render/tests/math.rs": {
+      "tests": 0,
+      "total": 62
+    },
+    "crates/yunxi-hosts/src/render/tests/mod.rs": {
+      "tests": 0,
+      "total": 28
+    },
+    "crates/yunxi-hosts/src/render/tests/patch.rs": {
+      "tests": 0,
+      "total": 131
+    },
+    "crates/yunxi-hosts/src/render/tests/question_panel.rs": {
+      "tests": 0,
+      "total": 82
+    },
+    "crates/yunxi-hosts/src/render/tests/reasoning.rs": {
+      "tests": 0,
+      "total": 593
+    },
+    "crates/yunxi-hosts/src/render/tests/reasoning_stall.rs": {
+      "tests": 0,
+      "total": 133
+    },
+    "crates/yunxi-hosts/src/render/tests/reply_preview.rs": {
+      "tests": 0,
+      "total": 131
+    },
+    "crates/yunxi-hosts/src/render/tests/shared.rs": {
+      "tests": 0,
+      "total": 27
+    },
+    "crates/yunxi-hosts/src/render/tests/surface.rs": {
+      "tests": 0,
+      "total": 140
+    },
+    "crates/yunxi-hosts/src/render/tests/table.rs": {
+      "tests": 0,
+      "total": 157
+    },
+    "crates/yunxi-hosts/src/render/tests/thought_rows.rs": {
+      "tests": 0,
+      "total": 91
+    },
+    "crates/yunxi-hosts/src/render/tests/timeline.rs": {
+      "tests": 0,
+      "total": 867
+    },
+    "crates/yunxi-hosts/src/render/tests/timeline_panels.rs": {
+      "tests": 0,
+      "total": 203
+    },
+    "crates/yunxi-hosts/src/render/tests/todo.rs": {
+      "tests": 0,
+      "total": 36
+    },
+    "crates/yunxi-hosts/src/render/tests/tool_summary.rs": {
+      "tests": 0,
+      "total": 1122
+    },
+    "crates/yunxi-hosts/src/render/tests/usage.rs": {
+      "tests": 0,
+      "total": 224
+    },
+    "crates/yunxi-hosts/src/render/tool_display.rs": {
+      "tests": 2,
+      "total": 174
+    },
+    "crates/yunxi-hosts/src/render/usage.rs": {
+      "tests": 41,
+      "total": 276
+    },
+    "crates/yunxi-hosts/src/render/wait_spinner.rs": {
+      "tests": 290,
+      "total": 721
+    },
+    "crates/yunxi-hosts/src/render/wait_spinner/test_support.rs": {
+      "tests": 0,
+      "total": 21
+    },
+    "crates/yunxi-hosts/src/runtime/actor.rs": {
+      "tests": 0,
+      "total": 120
+    },
+    "crates/yunxi-hosts/src/runtime/dto.rs": {
+      "tests": 0,
+      "total": 79
+    },
+    "crates/yunxi-hosts/src/runtime/error.rs": {
+      "tests": 0,
+      "total": 44
+    },
+    "crates/yunxi-hosts/src/runtime/events.rs": {
+      "tests": 0,
+      "total": 158
+    },
+    "crates/yunxi-hosts/src/runtime/ipc_events.rs": {
+      "tests": 361,
+      "total": 625
+    },
+    "crates/yunxi-hosts/src/runtime/mod.rs": {
+      "tests": 0,
+      "total": 108
+    },
+    "crates/yunxi-hosts/src/runtime/presence.rs": {
+      "tests": 25,
+      "total": 92
+    },
+    "crates/yunxi-hosts/src/runtime/questions.rs": {
+      "tests": 0,
+      "total": 242
+    },
+    "crates/yunxi-hosts/src/runtime/run.rs": {
+      "tests": 0,
+      "total": 349
+    },
+    "crates/yunxi-hosts/src/runtime/session_ops.rs": {
+      "tests": 0,
+      "total": 207
+    },
+    "crates/yunxi-hosts/src/runtime/state.rs": {
+      "tests": 4,
+      "total": 589
+    },
+    "crates/yunxi-hosts/src/runtime/state/test_support.rs": {
+      "tests": 0,
+      "total": 56
+    },
+    "crates/yunxi-hosts/src/runtime/stores.rs": {
+      "tests": 0,
+      "total": 124
+    },
+    "crates/yunxi-hosts/src/runtime/turn_update.rs": {
+      "tests": 0,
+      "total": 111
+    },
+    "crates/yunxi-hosts/src/web/accounts_api.rs": {
+      "tests": 0,
+      "total": 885
+    },
+    "crates/yunxi-hosts/src/web/actor/delivery.rs": {
+      "tests": 0,
+      "total": 248
+    },
+    "crates/yunxi-hosts/src/web/actor/job_wake.rs": {
+      "tests": 0,
+      "total": 625
+    },
+    "crates/yunxi-hosts/src/web/actor/mod.rs": {
+      "tests": 0,
+      "total": 732
+    },
+    "crates/yunxi-hosts/src/web/actor/restart_resume.rs": {
+      "tests": 0,
+      "total": 460
+    },
+    "crates/yunxi-hosts/src/web/assets.rs": {
+      "tests": 0,
+      "total": 1125
+    },
+    "crates/yunxi-hosts/src/web/attachments.rs": {
+      "tests": 7,
+      "total": 782
+    },
+    "crates/yunxi-hosts/src/web/attachments/test_support.rs": {
+      "tests": 0,
+      "total": 12
+    },
+    "crates/yunxi-hosts/src/web/bridge_progress.rs": {
+      "tests": 0,
+      "total": 240
+    },
+    "crates/yunxi-hosts/src/web/bridge_question.rs": {
+      "tests": 0,
+      "total": 93
+    },
+    "crates/yunxi-hosts/src/web/commands_api.rs": {
+      "tests": 0,
+      "total": 331
+    },
+    "crates/yunxi-hosts/src/web/compact_queue.rs": {
+      "tests": 0,
+      "total": 103
+    },
+    "crates/yunxi-hosts/src/web/config_api.rs": {
+      "tests": 0,
+      "total": 875
+    },
+    "crates/yunxi-hosts/src/web/cross_session.rs": {
+      "tests": 67,
+      "total": 260
+    },
+    "crates/yunxi-hosts/src/web/dashboards/affection.rs": {
+      "tests": 0,
+      "total": 266
+    },
+    "crates/yunxi-hosts/src/web/dashboards/kb.rs": {
+      "tests": 0,
+      "total": 269
+    },
+    "crates/yunxi-hosts/src/web/dashboards/ledger/csv_io.rs": {
+      "tests": 0,
+      "total": 257
+    },
+    "crates/yunxi-hosts/src/web/dashboards/ledger/mod.rs": {
+      "tests": 0,
+      "total": 443
+    },
+    "crates/yunxi-hosts/src/web/dashboards/ledger/write.rs": {
+      "tests": 0,
+      "total": 333
+    },
+    "crates/yunxi-hosts/src/web/dashboards/memes.rs": {
+      "tests": 0,
+      "total": 306
+    },
+    "crates/yunxi-hosts/src/web/dashboards/memory.rs": {
+      "tests": 0,
+      "total": 434
+    },
+    "crates/yunxi-hosts/src/web/dashboards/mod.rs": {
+      "tests": 0,
+      "total": 95
+    },
+    "crates/yunxi-hosts/src/web/dashboards/qq.rs": {
+      "tests": 0,
+      "total": 426
+    },
+    "crates/yunxi-hosts/src/web/dashboards/scripts.rs": {
+      "tests": 0,
+      "total": 188
+    },
+    "crates/yunxi-hosts/src/web/dashboards/sponsor.rs": {
+      "tests": 134,
+      "total": 495
+    },
+    "crates/yunxi-hosts/src/web/dto.rs": {
+      "tests": 0,
+      "total": 625
+    },
+    "crates/yunxi-hosts/src/web/event_map.rs": {
+      "tests": 0,
+      "total": 580
+    },
+    "crates/yunxi-hosts/src/web/follow_catchup.rs": {
+      "tests": 0,
+      "total": 46
+    },
+    "crates/yunxi-hosts/src/web/goal_driver.rs": {
+      "tests": 0,
+      "total": 357
+    },
+    "crates/yunxi-hosts/src/web/ipc_server.rs": {
+      "tests": 0,
+      "total": 1289
+    },
+    "crates/yunxi-hosts/src/web/link_preview/fetch.rs": {
+      "tests": 63,
+      "total": 408
+    },
+    "crates/yunxi-hosts/src/web/link_preview/html.rs": {
+      "tests": 58,
+      "total": 284
+    },
+    "crates/yunxi-hosts/src/web/link_preview/mod.rs": {
+      "tests": 21,
+      "total": 186
+    },
+    "crates/yunxi-hosts/src/web/member_persona.rs": {
+      "tests": 0,
+      "total": 382
+    },
+    "crates/yunxi-hosts/src/web/mod.rs": {
+      "tests": 72,
+      "total": 347
+    },
+    "crates/yunxi-hosts/src/web/ownership.rs": {
+      "tests": 0,
+      "total": 98
+    },
+    "crates/yunxi-hosts/src/web/persona.rs": {
+      "tests": 0,
+      "total": 768
+    },
+    "crates/yunxi-hosts/src/web/prompt_files.rs": {
+      "tests": 0,
+      "total": 307
+    },
+    "crates/yunxi-hosts/src/web/providers_api.rs": {
+      "tests": 0,
+      "total": 101
+    },
+    "crates/yunxi-hosts/src/web/qq_history.rs": {
+      "tests": 0,
+      "total": 139
+    },
+    "crates/yunxi-hosts/src/web/sandbox_scope.rs": {
+      "tests": 46,
+      "total": 569
+    },
+    "crates/yunxi-hosts/src/web/security.rs": {
+      "tests": 0,
+      "total": 491
+    },
+    "crates/yunxi-hosts/src/web/selection_menu.rs": {
+      "tests": 0,
+      "total": 305
+    },
+    "crates/yunxi-hosts/src/web/server.rs": {
+      "tests": 33,
+      "total": 1241
+    },
+    "crates/yunxi-hosts/src/web/session_cmds.rs": {
+      "tests": 0,
+      "total": 968
+    },
+    "crates/yunxi-hosts/src/web/session_effort.rs": {
+      "tests": 0,
+      "total": 123
+    },
+    "crates/yunxi-hosts/src/web/sessions/delete.rs": {
+      "tests": 0,
+      "total": 88
+    },
+    "crates/yunxi-hosts/src/web/sessions/empty_context.rs": {
+      "tests": 0,
+      "total": 53
+    },
+    "crates/yunxi-hosts/src/web/sessions/http.rs": {
+      "tests": 0,
+      "total": 391
+    },
+    "crates/yunxi-hosts/src/web/sessions/mod.rs": {
+      "tests": 0,
+      "total": 662
+    },
+    "crates/yunxi-hosts/src/web/sessions/state.rs": {
+      "tests": 0,
+      "total": 396
+    },
+    "crates/yunxi-hosts/src/web/sessions/turn_page.rs": {
+      "tests": 0,
+      "total": 100
+    },
+    "crates/yunxi-hosts/src/web/shared_files.rs": {
+      "tests": 0,
+      "total": 222
+    },
+    "crates/yunxi-hosts/src/web/subagent_activity.rs": {
+      "tests": 0,
+      "total": 232
+    },
+    "crates/yunxi-hosts/src/web/subagent_host.rs": {
+      "tests": 0,
+      "total": 691
+    },
+    "crates/yunxi-hosts/src/web/subagent_tree.rs": {
+      "tests": 0,
+      "total": 206
+    },
+    "crates/yunxi-hosts/src/web/test_support.rs": {
+      "tests": 0,
+      "total": 64
+    },
+    "crates/yunxi-hosts/src/web/tests/auth_secrets.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "crates/yunxi-hosts/src/web/tests/commands.rs": {
+      "tests": 0,
+      "total": 224
+    },
+    "crates/yunxi-hosts/src/web/tests/compact_queue.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "crates/yunxi-hosts/src/web/tests/cross_session.rs": {
+      "tests": 0,
+      "total": 210
+    },
+    "crates/yunxi-hosts/src/web/tests/effort.rs": {
+      "tests": 0,
+      "total": 159
+    },
+    "crates/yunxi-hosts/src/web/tests/events_questions.rs": {
+      "tests": 0,
+      "total": 303
+    },
+    "crates/yunxi-hosts/src/web/tests/follow_catchup.rs": {
+      "tests": 0,
+      "total": 123
+    },
+    "crates/yunxi-hosts/src/web/tests/http.rs": {
+      "tests": 0,
+      "total": 583
+    },
+    "crates/yunxi-hosts/src/web/tests/ipc_bridge.rs": {
+      "tests": 0,
+      "total": 1230
+    },
+    "crates/yunxi-hosts/src/web/tests/job_report.rs": {
+      "tests": 0,
+      "total": 42
+    },
+    "crates/yunxi-hosts/src/web/tests/live_turn.rs": {
+      "tests": 0,
+      "total": 107
+    },
+    "crates/yunxi-hosts/src/web/tests/mod.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "crates/yunxi-hosts/src/web/tests/restart_resume.rs": {
+      "tests": 0,
+      "total": 141
+    },
+    "crates/yunxi-hosts/src/web/tests/session.rs": {
+      "tests": 0,
+      "total": 1471
+    },
+    "crates/yunxi-hosts/src/web/tests/session_delete.rs": {
+      "tests": 0,
+      "total": 137
+    },
+    "crates/yunxi-hosts/src/web/tests/shared.rs": {
+      "tests": 0,
+      "total": 88
+    },
+    "crates/yunxi-hosts/src/web/tests/subagent_tree.rs": {
+      "tests": 0,
+      "total": 586
+    },
+    "crates/yunxi-hosts/src/web/tests/turn.rs": {
+      "tests": 0,
+      "total": 363
+    },
+    "crates/yunxi-hosts/src/web/tty.rs": {
+      "tests": 0,
+      "total": 119
+    },
+    "crates/yunxi-hosts/src/web/turns/mod.rs": {
+      "tests": 0,
+      "total": 759
+    },
+    "crates/yunxi-hosts/src/web/turns/task.rs": {
+      "tests": 0,
+      "total": 1032
+    },
+    "crates/yunxi-hosts/src/web/ui_locale.rs": {
+      "tests": 54,
+      "total": 120
+    },
+    "crates/yunxi-hosts/src/web/ui_prefs.rs": {
+      "tests": 0,
+      "total": 101
+    },
+    "crates/yunxi-hosts/src/web/voice_api.rs": {
+      "tests": 0,
+      "total": 219
+    },
+    "crates/yunxi-hosts/src/web/voice_bridge.rs": {
+      "tests": 11,
+      "total": 1094
+    },
+    "crates/yunxi-hosts/src/web/voice_tts.rs": {
+      "tests": 248,
+      "total": 891
+    },
+    "src/bin/voice.rs": {
+      "tests": 0,
+      "total": 83
+    },
+    "src/cli/alarm_worker.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "src/cli/args.rs": {
+      "tests": 0,
+      "total": 500
+    },
+    "src/cli/daemon_cmds.rs": {
+      "tests": 0,
+      "total": 575
+    },
+    "src/cli/daemon_log.rs": {
+      "tests": 0,
+      "total": 583
+    },
+    "src/cli/data_cmds.rs": {
+      "tests": 0,
+      "total": 362
+    },
+    "src/cli/embed_cmds.rs": {
+      "tests": 0,
+      "total": 221
+    },
+    "src/cli/entry_flows.rs": {
+      "tests": 0,
+      "total": 148
+    },
+    "src/cli/exit_code.rs": {
+      "tests": 25,
+      "total": 101
+    },
+    "src/cli/footer.rs": {
+      "tests": 0,
+      "total": 721
+    },
+    "src/cli/history_replay.rs": {
+      "tests": 0,
+      "total": 512
+    },
+    "src/cli/host_cmds.rs": {
+      "tests": 0,
+      "total": 63
+    },
+    "src/cli/inline_picker.rs": {
+      "tests": 0,
+      "total": 313
+    },
+    "src/cli/keyboard_enhancement.rs": {
+      "tests": 22,
+      "total": 106
+    },
+    "src/cli/layout_cmds.rs": {
+      "tests": 0,
+      "total": 184
+    },
+    "src/cli/localize.rs": {
+      "tests": 0,
+      "total": 835
+    },
+    "src/cli/mcp_schema.rs": {
+      "tests": 111,
+      "total": 322
+    },
+    "src/cli/mcp_serve.rs": {
+      "tests": 0,
+      "total": 318
+    },
+    "src/cli/migrate_cmds.rs": {
+      "tests": 0,
+      "total": 210
+    },
+    "src/cli/mod.rs": {
+      "tests": 26,
+      "total": 803
+    },
+    "src/cli/model_cmds.rs": {
+      "tests": 0,
+      "total": 822
+    },
+    "src/cli/output/conclusion.rs": {
+      "tests": 55,
+      "total": 247
+    },
+    "src/cli/output/event.rs": {
+      "tests": 72,
+      "total": 361
+    },
+    "src/cli/output/mod.rs": {
+      "tests": 0,
+      "total": 60
+    },
+    "src/cli/output/turn_client.rs": {
+      "tests": 0,
+      "total": 398
+    },
+    "src/cli/pm_cmds.rs": {
+      "tests": 0,
+      "total": 316
+    },
+    "src/cli/pop_cmds.rs": {
+      "tests": 0,
+      "total": 681
+    },
+    "src/cli/question_panel.rs": {
+      "tests": 0,
+      "total": 25
+    },
+    "src/cli/repl/banner/mod.rs": {
+      "tests": 153,
+      "total": 710
+    },
+    "src/cli/repl/banner/preview.rs": {
+      "tests": 0,
+      "total": 93
+    },
+    "src/cli/repl/commands.rs": {
+      "tests": 0,
+      "total": 198
+    },
+    "src/cli/repl/dictation.rs": {
+      "tests": 0,
+      "total": 140
+    },
+    "src/cli/repl/direct.rs": {
+      "tests": 0,
+      "total": 1079
+    },
+    "src/cli/repl/editor.rs": {
+      "tests": 0,
+      "total": 635
+    },
+    "src/cli/repl/herdr.rs": {
+      "tests": 67,
+      "total": 393
+    },
+    "src/cli/repl/input.rs": {
+      "tests": 0,
+      "total": 1168
+    },
+    "src/cli/repl/input_layout.rs": {
+      "tests": 28,
+      "total": 115
+    },
+    "src/cli/repl/job_stop.rs": {
+      "tests": 0,
+      "total": 65
+    },
+    "src/cli/repl/jobs.rs": {
+      "tests": 0,
+      "total": 820
+    },
+    "src/cli/repl/layout.rs": {
+      "tests": 0,
+      "total": 458
+    },
+    "src/cli/repl/live_turn.rs": {
+      "tests": 0,
+      "total": 359
+    },
+    "src/cli/repl/midturn_panel.rs": {
+      "tests": 0,
+      "total": 364
+    },
+    "src/cli/repl/mod.rs": {
+      "tests": 0,
+      "total": 37
+    },
+    "src/cli/repl/panel.rs": {
+      "tests": 69,
+      "total": 389
+    },
+    "src/cli/repl/pickers.rs": {
+      "tests": 84,
+      "total": 344
+    },
+    "src/cli/repl/placeholder.rs": {
+      "tests": 0,
+      "total": 432
+    },
+    "src/cli/repl/question_flow.rs": {
+      "tests": 0,
+      "total": 462
+    },
+    "src/cli/repl/remote/interactive.rs": {
+      "tests": 0,
+      "total": 533
+    },
+    "src/cli/repl/remote/lobby_lane.rs": {
+      "tests": 0,
+      "total": 143
+    },
+    "src/cli/repl/remote/mod.rs": {
+      "tests": 0,
+      "total": 19
+    },
+    "src/cli/repl/remote/one_shot.rs": {
+      "tests": 0,
+      "total": 1428
+    },
+    "src/cli/repl/remote/slash_config.rs": {
+      "tests": 0,
+      "total": 353
+    },
+    "src/cli/repl/remote/slash_context.rs": {
+      "tests": 0,
+      "total": 451
+    },
+    "src/cli/repl/remote/slash_session.rs": {
+      "tests": 0,
+      "total": 577
+    },
+    "src/cli/repl/remote/subagent_follow.rs": {
+      "tests": 0,
+      "total": 193
+    },
+    "src/cli/repl/remote/submit.rs": {
+      "tests": 0,
+      "total": 163
+    },
+    "src/cli/repl/remote/visit.rs": {
+      "tests": 0,
+      "total": 294
+    },
+    "src/cli/repl/sandbox_view.rs": {
+      "tests": 0,
+      "total": 86
+    },
+    "src/cli/repl/session.rs": {
+      "tests": 0,
+      "total": 1369
+    },
+    "src/cli/repl/session_picker.rs": {
+      "tests": 0,
+      "total": 192
+    },
+    "src/cli/repl/strip.rs": {
+      "tests": 0,
+      "total": 521
+    },
+    "src/cli/repl/strip_tree.rs": {
+      "tests": 0,
+      "total": 282
+    },
+    "src/cli/repl/tail/frame.rs": {
+      "tests": 0,
+      "total": 874
+    },
+    "src/cli/repl/tail/job_strip.rs": {
+      "tests": 0,
+      "total": 289
+    },
+    "src/cli/repl/tail/mod.rs": {
+      "tests": 75,
+      "total": 1213
+    },
+    "src/cli/repl/tail/navigate.rs": {
+      "tests": 0,
+      "total": 216
+    },
+    "src/cli/repl/tail/queue.rs": {
+      "tests": 0,
+      "total": 507
+    },
+    "src/cli/repl/tail/row_memo.rs": {
+      "tests": 79,
+      "total": 211
+    },
+    "src/cli/repl/tail/screen/ansi.rs": {
+      "tests": 4,
+      "total": 372
+    },
+    "src/cli/repl/tail/screen/ansi/test_support.rs": {
+      "tests": 0,
+      "total": 14
+    },
+    "src/cli/repl/tail/screen/cells.rs": {
+      "tests": 275,
+      "total": 530
+    },
+    "src/cli/repl/tail/screen/draw.rs": {
+      "tests": 0,
+      "total": 386
+    },
+    "src/cli/repl/tail/screen/expand.rs": {
+      "tests": 108,
+      "total": 813
+    },
+    "src/cli/repl/tail/screen/mod.rs": {
+      "tests": 4,
+      "total": 770
+    },
+    "src/cli/repl/tail/screen/older.rs": {
+      "tests": 0,
+      "total": 94
+    },
+    "src/cli/repl/tail/screen/overlay/log.rs": {
+      "tests": 0,
+      "total": 31
+    },
+    "src/cli/repl/tail/screen/overlay/mod.rs": {
+      "tests": 4,
+      "total": 244
+    },
+    "src/cli/repl/tail/screen/overlay/screen.rs": {
+      "tests": 0,
+      "total": 584
+    },
+    "src/cli/repl/tail/screen/overlay/test_support.rs": {
+      "tests": 0,
+      "total": 102
+    },
+    "src/cli/repl/tail/screen/preference.rs": {
+      "tests": 11,
+      "total": 23
+    },
+    "src/cli/repl/tail/screen/question_panel.rs": {
+      "tests": 54,
+      "total": 96
+    },
+    "src/cli/repl/tail/screen/select.rs": {
+      "tests": 34,
+      "total": 488
+    },
+    "src/cli/repl/tail/screen/tail_impl.rs": {
+      "tests": 0,
+      "total": 414
+    },
+    "src/cli/repl/tail/screen/term/edges.rs": {
+      "tests": 0,
+      "total": 102
+    },
+    "src/cli/repl/tail/screen/term/live.rs": {
+      "tests": 212,
+      "total": 335
+    },
+    "src/cli/repl/tail/screen/term/mod.rs": {
+      "tests": 4,
+      "total": 1099
+    },
+    "src/cli/repl/tail/screen/test_support.rs": {
+      "tests": 0,
+      "total": 77
+    },
+    "src/cli/repl/tail/screen/toast.rs": {
+      "tests": 0,
+      "total": 278
+    },
+    "src/cli/repl/tail/turn_panel.rs": {
+      "tests": 0,
+      "total": 160
+    },
+    "src/cli/repl/tail/update.rs": {
+      "tests": 116,
+      "total": 464
+    },
+    "src/cli/repl/turn_end.rs": {
+      "tests": 0,
+      "total": 82
+    },
+    "src/cli/repl/wake.rs": {
+      "tests": 0,
+      "total": 978
+    },
+    "src/cli/repl/width.rs": {
+      "tests": 0,
+      "total": 105
+    },
+    "src/cli/repl_history.rs": {
+      "tests": 0,
+      "total": 67
+    },
+    "src/cli/select.rs": {
+      "tests": 0,
+      "total": 367
+    },
+    "src/cli/session_cmds.rs": {
+      "tests": 0,
+      "total": 563
+    },
+    "src/cli/setup.rs": {
+      "tests": 0,
+      "total": 341
+    },
+    "src/cli/shell_bridge.rs": {
+      "tests": 55,
+      "total": 330
+    },
+    "src/cli/stdin_input.rs": {
+      "tests": 0,
+      "total": 141
+    },
+    "src/cli/stdio.rs": {
+      "tests": 21,
+      "total": 419
+    },
+    "src/cli/stt.rs": {
+      "tests": 0,
+      "total": 188
+    },
+    "src/cli/subagent_wait.rs": {
+      "tests": 114,
+      "total": 272
+    },
+    "src/cli/terminal_guard.rs": {
+      "tests": 0,
+      "total": 171
+    },
+    "src/cli/tests/blank_content.rs": {
+      "tests": 0,
+      "total": 120
+    },
+    "src/cli/tests/cli_args.rs": {
+      "tests": 0,
+      "total": 470
+    },
+    "src/cli/tests/daemon_log.rs": {
+      "tests": 0,
+      "total": 314
+    },
+    "src/cli/tests/event_clock.rs": {
+      "tests": 0,
+      "total": 37
+    },
+    "src/cli/tests/footer_cumulative.rs": {
+      "tests": 0,
+      "total": 84
+    },
+    "src/cli/tests/footer_tail.rs": {
+      "tests": 0,
+      "total": 1126
+    },
+    "src/cli/tests/footer_width.rs": {
+      "tests": 0,
+      "total": 246
+    },
+    "src/cli/tests/hangup.rs": {
+      "tests": 0,
+      "total": 88
+    },
+    "src/cli/tests/herdr_notify.rs": {
+      "tests": 0,
+      "total": 42
+    },
+    "src/cli/tests/input_editing.rs": {
+      "tests": 0,
+      "total": 1203
+    },
+    "src/cli/tests/jobs_feed.rs": {
+      "tests": 0,
+      "total": 162
+    },
+    "src/cli/tests/lobby_anim.rs": {
+      "tests": 0,
+      "total": 76
+    },
+    "src/cli/tests/lobby_layout.rs": {
+      "tests": 0,
+      "total": 154
+    },
+    "src/cli/tests/lobby_regions.rs": {
+      "tests": 0,
+      "total": 151
+    },
+    "src/cli/tests/mod.rs": {
+      "tests": 0,
+      "total": 43
+    },
+    "src/cli/tests/pop_menu.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "src/cli/tests/replay_pages.rs": {
+      "tests": 0,
+      "total": 62
+    },
+    "src/cli/tests/replay_steps.rs": {
+      "tests": 0,
+      "total": 236
+    },
+    "src/cli/tests/reply_tail.rs": {
+      "tests": 0,
+      "total": 267
+    },
+    "src/cli/tests/round_usage.rs": {
+      "tests": 0,
+      "total": 76
+    },
+    "src/cli/tests/sandbox_view.rs": {
+      "tests": 0,
+      "total": 87
+    },
+    "src/cli/tests/shared.rs": {
+      "tests": 0,
+      "total": 106
+    },
+    "src/cli/tests/slash_commands.rs": {
+      "tests": 0,
+      "total": 473
+    },
+    "src/cli/tests/static_timeline.rs": {
+      "tests": 0,
+      "total": 846
+    },
+    "src/cli/tests/strip_navigation.rs": {
+      "tests": 0,
+      "total": 367
+    },
+    "src/cli/tests/strip_sessions.rs": {
+      "tests": 0,
+      "total": 682
+    },
+    "src/cli/tests/tui_ansi.rs": {
+      "tests": 0,
+      "total": 311
+    },
+    "src/cli/tests/tui_blocks.rs": {
+      "tests": 0,
+      "total": 599
+    },
+    "src/cli/tests/tui_live_anchor.rs": {
+      "tests": 0,
+      "total": 137
+    },
+    "src/cli/tests/tui_live_cost.rs": {
+      "tests": 0,
+      "total": 69
+    },
+    "src/cli/tests/tui_lobby_cost.rs": {
+      "tests": 0,
+      "total": 51
+    },
+    "src/cli/tests/tui_older_pages.rs": {
+      "tests": 0,
+      "total": 97
+    },
+    "src/cli/tests/tui_perf.rs": {
+      "tests": 0,
+      "total": 123
+    },
+    "src/cli/tests/tui_reflow.rs": {
+      "tests": 0,
+      "total": 229
+    },
+    "src/cli/tests/tui_scroll.rs": {
+      "tests": 0,
+      "total": 63
+    },
+    "src/cli/tests/tui_undo.rs": {
+      "tests": 0,
+      "total": 121
+    },
+    "src/cli/tests/turn_panel.rs": {
+      "tests": 0,
+      "total": 149
+    },
+    "src/cli/tests/variant_menu.rs": {
+      "tests": 0,
+      "total": 444
+    },
+    "src/cli/tests/wait_spinner_cursor.rs": {
+      "tests": 0,
+      "total": 318
+    },
+    "src/cli/tool_cmds.rs": {
+      "tests": 75,
+      "total": 385
+    },
+    "src/cli/turn_request.rs": {
+      "tests": 46,
+      "total": 306
+    },
+    "src/cli/usage_view.rs": {
+      "tests": 0,
+      "total": 312
+    },
+    "src/cli/variant_menu.rs": {
+      "tests": 0,
+      "total": 462
+    },
+    "src/config_tui/antigravity_form.rs": {
+      "tests": 0,
+      "total": 131
+    },
+    "src/config_tui/claude_code_form.rs": {
+      "tests": 0,
+      "total": 100
+    },
+    "src/config_tui/codebuddy_form.rs": {
+      "tests": 0,
+      "total": 95
+    },
+    "src/config_tui/codex_form.rs": {
+      "tests": 0,
+      "total": 104
+    },
+    "src/config_tui/features.rs": {
+      "tests": 0,
+      "total": 265
+    },
+    "src/config_tui/mod.rs": {
+      "tests": 23,
+      "total": 1041
+    },
+    "src/config_tui/pending.rs": {
+      "tests": 0,
+      "total": 130
+    },
+    "src/config_tui/persona_drafts.rs": {
+      "tests": 0,
+      "total": 206
+    },
+    "src/config_tui/personas.rs": {
+      "tests": 0,
+      "total": 1209
+    },
+    "src/config_tui/platforms/id_lists.rs": {
+      "tests": 0,
+      "total": 393
+    },
+    "src/config_tui/platforms/mod.rs": {
+      "tests": 0,
+      "total": 750
+    },
+    "src/config_tui/platforms/model_assignment.rs": {
+      "tests": 0,
+      "total": 388
+    },
+    "src/config_tui/platforms/routes.rs": {
+      "tests": 0,
+      "total": 604
+    },
+    "src/config_tui/plugin_settings.rs": {
+      "tests": 0,
+      "total": 888
+    },
+    "src/config_tui/plugins.rs": {
+      "tests": 0,
+      "total": 555
+    },
+    "src/config_tui/providers.rs": {
+      "tests": 0,
+      "total": 1037
+    },
+    "src/config_tui/real_context/affection.rs": {
+      "tests": 0,
+      "total": 257
+    },
+    "src/config_tui/real_context/emotion.rs": {
+      "tests": 0,
+      "total": 167
+    },
+    "src/config_tui/real_context/identity.rs": {
+      "tests": 0,
+      "total": 248
+    },
+    "src/config_tui/real_context/mod.rs": {
+      "tests": 0,
+      "total": 251
+    },
+    "src/config_tui/real_context/reply.rs": {
+      "tests": 0,
+      "total": 712
+    },
+    "src/config_tui/scheduled_messages.rs": {
+      "tests": 76,
+      "total": 387
+    },
+    "src/config_tui/settings.rs": {
+      "tests": 0,
+      "total": 253
+    },
+    "src/config_tui/tests/custom_models.rs": {
+      "tests": 0,
+      "total": 160
+    },
+    "src/config_tui/tests/fields.rs": {
+      "tests": 0,
+      "total": 125
+    },
+    "src/config_tui/tests/mod.rs": {
+      "tests": 0,
+      "total": 10
+    },
+    "src/config_tui/tests/persona_drafts.rs": {
+      "tests": 0,
+      "total": 167
+    },
+    "src/config_tui/tests/plugins.rs": {
+      "tests": 0,
+      "total": 287
+    },
+    "src/config_tui/tests/pools.rs": {
+      "tests": 0,
+      "total": 113
+    },
+    "src/config_tui/tests/qq.rs": {
+      "tests": 0,
+      "total": 205
+    },
+    "src/config_tui/tests/shared.rs": {
+      "tests": 0,
+      "total": 2
+    },
+    "src/config_tui/tiers.rs": {
+      "tests": 0,
+      "total": 240
+    },
+    "src/config_tui/undo.rs": {
+      "tests": 91,
+      "total": 151
+    },
+    "src/config_tui/voice.rs": {
+      "tests": 0,
+      "total": 1143
+    },
+    "src/config_tui/widgets/draw.rs": {
+      "tests": 72,
+      "total": 512
+    },
+    "src/config_tui/widgets/form.rs": {
+      "tests": 0,
+      "total": 890
+    },
+    "src/config_tui/widgets/input.rs": {
+      "tests": 66,
+      "total": 164
+    },
+    "src/config_tui/widgets/mod.rs": {
+      "tests": 0,
+      "total": 110
+    },
+    "src/config_tui/widgets/select.rs": {
+      "tests": 0,
+      "total": 195
+    },
+    "src/config_tui/widgets/ui.rs": {
+      "tests": 0,
+      "total": 263
+    },
+    "src/feature_sources.rs": {
+      "tests": 0,
+      "total": 66
+    },
+    "src/lib.rs": {
+      "tests": 0,
+      "total": 67
+    },
+    "src/main.rs": {
+      "tests": 0,
+      "total": 27
+    },
+    "src/oobe/apply.rs": {
+      "tests": 15,
+      "total": 218
+    },
+    "src/oobe/mod.rs": {
+      "tests": 0,
+      "total": 161
+    },
+    "src/oobe/probe.rs": {
+      "tests": 25,
+      "total": 362
+    },
+    "src/oobe/providers.rs": {
+      "tests": 107,
+      "total": 582
+    },
+    "src/oobe/ui/build.rs": {
+      "tests": 0,
+      "total": 697
+    },
+    "src/oobe/ui/draw.rs": {
+      "tests": 0,
+      "total": 167
+    },
+    "src/oobe/ui/keys.rs": {
+      "tests": 0,
+      "total": 437
+    },
+    "src/oobe/ui/mod.rs": {
+      "tests": 101,
+      "total": 778
+    },
+    "src/oobe/ui/widgets.rs": {
+      "tests": 0,
+      "total": 8
+    },
+    "src/pm/mod.rs": {
+      "tests": 4,
+      "total": 1050
+    },
+    "src/pm/tests.rs": {
+      "tests": 0,
+      "total": 374
+    },
+    "src/question_tui/draw.rs": {
+      "tests": 0,
+      "total": 625
+    },
+    "src/question_tui/edit.rs": {
+      "tests": 0,
+      "total": 124
+    },
+    "src/question_tui/mod.rs": {
+      "tests": 278,
+      "total": 813
+    },
+    "src/question_tui/panel.rs": {
+      "tests": 90,
+      "total": 235
+    }
+  }
+}
