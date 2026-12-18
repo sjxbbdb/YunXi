@@ -33,6 +33,8 @@
 
 当前只开了 chat-only MVP：默认模型已切到 Qwen4 无审查版，工具、Laya 分类、记忆/嵌入的旧依赖还没接回，详见 [`repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md`](repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md)。
 
+**2026-12-18 晚更新**：聊天外壳已按 21st.dev 的 Liquid Glass 组件源码重做——Suraj 水纹背景 + `Liquid Glass Expandable Sidebar` 侧栏 + `AI Prompt Input Box` composer + Apple Liquid Glass Switcher 胶囊（原生 SwiftUI `glassEffect`）。详见 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。
+
 ## 子项目
 
 | 子目录 | 原仓库 | 导入分支 | 导入 commit |

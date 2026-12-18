@@ -47,3 +47,5 @@
 - `--auto-local` 仍指旧的 `sidecar/local_llm_server.py` + 17872 路线；app 不使用它，mlx-serve 由 `启动云熙聊天.command` 手动拉起，尚未做 launchd 常驻。
 - 旧 Gemma / Qwen3.5 模型选项还留在表里，但权重已删，选择它们会在校验时报缺模型。
 - 接下来：恢复或替换决策/嵌入 → 打开工具并验收工具调用 → 接回常驻 daemon 与开机自启 → 记忆/主动陪伴。
+
+> 之后的 Liquid Glass 外壳重做（按 21st 源码复刻）见 [LIQUID-GLASS-UI-20261218.md](LIQUID-GLASS-UI-20261218.md)。

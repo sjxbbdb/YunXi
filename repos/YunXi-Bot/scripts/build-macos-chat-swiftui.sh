@@ -8,11 +8,15 @@ APP="$ROOT/target/macos/云熙聊天.app"
 SRC="$ROOT/native/macos/chat-swiftui"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$SRC/Info.plist" "$APP/Contents/Info.plist"
+if [ -d "$SRC/Resources" ]; then
+  cp -R "$SRC/Resources/." "$APP/Contents/Resources/"
+fi
 xcrun swiftc -O -parse-as-library -target "$(uname -m)-apple-macosx26.0" \
   "$SRC/YunXiChatApp.swift" \
   "$SRC/ChatModels.swift" \
   "$SRC/ChatService.swift" \
   "$SRC/Theme.swift" \
+  "$SRC/LiquidBackdrop.swift" \
   "$SRC/MarkdownView.swift" \
   "$SRC/ComposerView.swift" \
   "$SRC/ChatView.swift" \
