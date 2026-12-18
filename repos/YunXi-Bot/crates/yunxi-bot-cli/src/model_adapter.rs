@@ -46,12 +46,21 @@ const COMPANION_CHOICES: &[CompanionChoice] = &[
         model_type: "qwen3_5",
         tools: true,
     },
+    CompanionChoice {
+        aliases: &["qwen-natural", "qwen-natural-v1"],
+        spec: "qwen-natural",
+        label: "Qwen3.5-9B 自然对话版（本机）",
+        dir: "Qwen3.5-9B-natural-v1",
+        model_type: "qwen3_5",
+        tools: true,
+    },
 ];
 
 fn spec_for(kind: &str) -> ModelSpec {
     match kind {
         "gemma" => ModelSpec::LOCAL_GEMMA,
         "qwen" => ModelSpec::LOCAL_CHAT,
+        "qwen-natural" => ModelSpec::LOCAL_CHAT_NATURAL,
         other => unreachable!("未知的本地模型规格：{other}"),
     }
 }
@@ -115,7 +124,8 @@ fn validate_local(home: &Path, choice: &CompanionChoice) -> Result<(), String> {
 }
 
 impl ModelAdapter {
-    /// 陪伴代理：默认 Gemma 4 26B-A4B；`YUNXI_COMPANION_MODEL=qwen` 切到 Qwen3.5-9B。
+    /// 陪伴代理：默认 Gemma 4 26B-A4B；`YUNXI_COMPANION_MODEL=qwen-natural`
+    /// 切到自然对话融合版。
     ///
     /// 这个入口不校验磁盘，给测试和无 home 的调用方；ChatServer 使用
     /// [`ModelAdapter::companion_for`]，启动时校验权重和架构。
@@ -223,6 +233,14 @@ mod tests {
         assert_eq!(adapter.spec.provider, "openai-compatible");
         assert_eq!(adapter.spec.model, "some-model");
         assert_eq!(adapter.spec.base_url, "https://api.example.com/v1");
+    }
+
+    #[test]
+    fn natural_choice_uses_fused_checkpoint() {
+        let choice = select_choice("qwen-natural").expect("natural alias");
+        let adapter = build(choice);
+        assert_eq!(choice.dir, "Qwen3.5-9B-natural-v1");
+        assert_eq!(adapter.spec, ModelSpec::LOCAL_CHAT_NATURAL);
     }
 
     #[test]

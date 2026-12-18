@@ -315,7 +315,7 @@ pub fn run(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
     }
     // 本机 Qwen3.5-9B 的 MLX 侧车按 32k 上下文配置；人格前缀较大，
     // 不能沿用云端的 64k 预算——否则会话不压缩，请求会直接被侧车拒绝。
-    let mut local_budget = ContextBudget::for_model(ModelSpec::LOCAL_CHAT.model);
+    let mut local_budget = ContextBudget::for_model(companion_adapter.spec.model);
     local_budget.window_tokens = 81920;
     local_budget.reserve_for_reply = 10240;
 

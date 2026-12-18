@@ -280,6 +280,13 @@ impl ModelSpec {
         ..Self::LOCAL_QWEN
     };
 
+    /// Qwen3.5-9B 的自然对话 LoRA 融合版；保留原始聊天槽位不变。
+    pub const LOCAL_CHAT_NATURAL: Self = Self {
+        model: "Qwen3.5-9B-natural-v1",
+        thinking: Thinking::Enabled,
+        ..Self::LOCAL_QWEN
+    };
+
     /// Qwen3.8 27B 4bit：质量档本地聊天候选，体积约 16GB。
     pub const LOCAL_QWEN38: Self = Self {
         model: "Qwen3.8-27B-4bit",
