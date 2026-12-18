@@ -273,6 +273,15 @@ impl ModelSpec {
         ..Self::LOCAL_QWEN
     };
 
+    /// Qwen4 35B-A3B 无审查 AD-4bit：本机 mlx-serve（127.0.0.1:11234，512K）。
+    /// MVP 聊天阶段默认关闭 thinking，等聊天链路稳定后再开放开关。
+    pub const LOCAL_QWEN4_UNCENSORED: Self = Self {
+        base_url: "http://127.0.0.1:11234/v1",
+        model: "Qwen4-35B-A3B-Uncensored-MLX-AD-4bit",
+        thinking: Thinking::Disabled,
+        ..Self::LOCAL_QWEN
+    };
+
     /// Mac 纯聊天槽位，复用已下载并实测的低内存量化模型。
     pub const LOCAL_CHAT: Self = Self {
         model: "Qwen3.5-9B-4bit",

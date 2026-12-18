@@ -31,6 +31,15 @@ struct CompanionChoice {
 
 const COMPANION_CHOICES: &[CompanionChoice] = &[
     CompanionChoice {
+        aliases: &["qwen4-uncensored", "qwen4"],
+        spec: "qwen4-uncensored",
+        label: "Qwen4-35B-A3B 无审查 AD-4bit（本机 mlx-serve）",
+        dir: "Qwen4-35B-A3B-Uncensored-MLX-AD-4bit",
+        model_type: "qwen4_moe",
+        // MVP：先只聊天；工具等聊天链路稳定后再开。
+        tools: false,
+    },
+    CompanionChoice {
         aliases: &["gemma", "gemma4"],
         spec: "gemma",
         label: "Gemma 4 26B-A4B（本机）",
@@ -58,6 +67,7 @@ const COMPANION_CHOICES: &[CompanionChoice] = &[
 
 fn spec_for(kind: &str) -> ModelSpec {
     match kind {
+        "qwen4-uncensored" => ModelSpec::LOCAL_QWEN4_UNCENSORED,
         "gemma" => ModelSpec::LOCAL_GEMMA,
         "qwen" => ModelSpec::LOCAL_CHAT,
         "qwen-natural" => ModelSpec::LOCAL_CHAT_NATURAL,
@@ -203,12 +213,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn companion_defaults_to_gemma() {
+    fn companion_defaults_to_qwen4_uncensored() {
         let adapter = ModelAdapter::companion();
         assert!(adapter.local);
-        assert!(adapter.tools);
+        assert!(!adapter.tools);
         assert_eq!(adapter.spec.provider, "local");
-        assert_eq!(adapter.spec.model, "gemma-4-26B-A4B-it-qat-4bit");
+        assert_eq!(adapter.spec.model, "Qwen4-35B-A3B-Uncensored-MLX-AD-4bit");
+        assert_eq!(adapter.spec.base_url, "http://127.0.0.1:11234/v1");
     }
 
     #[test]

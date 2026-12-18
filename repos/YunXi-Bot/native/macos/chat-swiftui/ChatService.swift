@@ -45,7 +45,7 @@ final class ChatService: ObservableObject {
 
         let p = Process()
         p.executableURL = bin
-        p.arguments = ["chat-server", "--resume"]
+        p.arguments = ["chat-server", "--resume", "--chat-only"]
         p.currentDirectoryURL = repo
         var env = ProcessInfo.processInfo.environment
         env["YUNXI_BOT_HOME"] = dataDir.path

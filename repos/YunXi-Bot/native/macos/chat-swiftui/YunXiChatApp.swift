@@ -27,13 +27,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.applicationIconImage = Self.makeIcon()
         buildMenu()
         ChatService.shared.start()
+        if let text = ProcessInfo.processInfo.environment["YUNXI_AUTOSEND"], !text.isEmpty {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
+                ChatService.shared.send(text)
+            }
+        }
         Self.snapshotForDebugIfNeeded()
     }
 
     /// 调试用：设置 YUNXI_SNAPSHOT=/path.png 时，启动 2.5s 后把自身窗口内容渲染到该 PNG（不需要屏幕录制权限）。
     private static func snapshotForDebugIfNeeded() {
         guard let path = ProcessInfo.processInfo.environment["YUNXI_SNAPSHOT"], !path.isEmpty else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+        let delay = Double(ProcessInfo.processInfo.environment["YUNXI_SNAPSHOT_DELAY"] ?? "") ?? 2.5
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
             guard let window = NSApp.windows.first(where: { $0.isVisible }),
                   let view = window.contentView,
                   let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }

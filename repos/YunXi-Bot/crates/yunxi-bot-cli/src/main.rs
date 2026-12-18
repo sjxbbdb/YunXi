@@ -1104,7 +1104,7 @@ fn cmd_daemon(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
     let thinker = if agent_on {
         match yunxi_bot_core::think::client::OpenAiThinker::from_home(
             &agent_home,
-            ModelSpec::LOCAL_GEMMA.thinker_config(),
+            ModelSpec::LOCAL_QWEN4_UNCENSORED.thinker_config(),
         ) {
             Ok(t) => {
                 use yunxi_bot_core::think::Thinker as _;

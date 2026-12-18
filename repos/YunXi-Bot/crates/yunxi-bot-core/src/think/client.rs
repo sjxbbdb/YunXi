@@ -798,6 +798,14 @@ impl OpenAiThinker {
         if req.json_output {
             body["response_format"] = serde_json::json!({"type": "json_object"});
         }
+        // 本机 mlx-serve（Qwen4）走 OpenAI 风格的 enable_thinking；
+        // 通用的 `thinking` 对象会被它忽略并默认进 thinking 模式。
+        if self.config.base_url.contains(":11234") {
+            if let Some(obj) = body.as_object_mut() {
+                obj.remove("thinking");
+            }
+            body["enable_thinking"] = serde_json::json!(!matches!(thinking, Thinking::Disabled));
+        }
         body
     }
 

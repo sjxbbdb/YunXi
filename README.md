@@ -11,6 +11,28 @@
 - 每个子项目保持独立：有自己的 `README.md`、构建文件和工具链。顶层不是统一的 Cargo workspace；进入对应目录按各自 README 使用。
 - 原 GitHub 仓库仍然保留，暂未归档。
 
+## 快速开始：macOS 原生聊天 MVP（2026-12-18）
+
+目前的最小闭环：**SwiftUI 原生窗口 → YunXi-Bot `chat-server` → mlx-serve（Qwen4-35B-A3B-Uncensored-MLX-AD-4bit，512K）**，只做聊天。
+
+1. 权重和运行数据不随仓库提交；本机放在 `repos/YunXi-Bot/data/models/Qwen4-35B-A3B-Uncensored-MLX-AD-4bit`，引擎在 `~/Applications/mlx-serve/mlx-serve`。
+2. 一键启动（如 mlx-serve 未运行，会先按 `--kv-quant 8 --ctx-size 524288` 拉起，再打开 app）：
+
+   ```bash
+   ./启动云熙聊天.command
+   ```
+
+3. 窗口里直接打字，Enter 发送，Shift+Enter 换行。关闭窗口不会停止 mlx-serve。
+4. 从源码重建：
+
+   ```bash
+   cd repos/YunXi-Bot
+   cargo build --release
+   bash scripts/build-macos-chat-swiftui.sh
+   ```
+
+当前只开了 chat-only MVP：默认模型已切到 Qwen4 无审查版，工具、Laya 分类、记忆/嵌入的旧依赖还没接回，详见 [`repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md`](repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md)。
+
 ## 子项目
 
 | 子目录 | 原仓库 | 导入分支 | 导入 commit |
@@ -41,4 +63,5 @@
 
 - 合并只做代码与历史的聚合，不代表统一了架构、API 或构建。
 - 多个源仓库存在未合并的活跃分支；导入时按单个分支取材。对比与分支说明见 `SOURCES.json` 的 `note` 字段。
-- 本地 `YunXi-Bot` 有一份带未提交改动的 checkout；本仓库的导入源是 GitHub 上的 `codex/computer-core` 提交，不含那些未提交改动。
+- `YunXi-Bot` 的导入源是 GitHub 的 `codex/computer-core`（`625103978e`，2026-10-25）。本地旧 checkout 中未提交的 SwiftUI 窗口 / qwen-natural 改动已收进本仓库，并继续完成了 Qwen4 接线。`main` 上的 `fec0b1e` 与这条分支分叉，未包含（旧仓库保留）。
+- 旧 checkout `~/Desktop/YunXi bot` 仍在，作为 `data`、`target`、`.venv*` 的 symlink 来源；总仓库不提交这些大目录。

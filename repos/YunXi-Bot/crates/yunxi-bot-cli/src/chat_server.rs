@@ -87,7 +87,7 @@ fn local_idle_unload_seconds() -> u64 {
 
 fn local_model_ready() -> bool {
     std::net::TcpStream::connect_timeout(
-        &std::net::SocketAddr::from(([127, 0, 0, 1], 17872)),
+        &std::net::SocketAddr::from(([127, 0, 0, 1], 11234)),
         std::time::Duration::from_millis(200),
     )
     .is_ok()
@@ -169,6 +169,7 @@ fn memory_idle_seconds() -> Option<u64> {
 
 /// 启动本地聊天服务。
 pub fn run(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
+    let chat_only = args.iter().any(|a| a == "--chat-only");
     let home = crate::default_home();
     let store = SessionStore::new(&home);
     let mut effort = match crate::flag(args, "--thinking").unwrap_or("auto") {
@@ -177,7 +178,7 @@ pub fn run(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
         _ => ReasoningEffort::Auto,
     };
 
-    if crate::flag(args, "--endpoint").is_none() {
+    if !chat_only && crate::flag(args, "--endpoint").is_none() {
         crate::ensure_decider_running();
     }
     // —— 窗口内审批：读线程把 UI 的决定送回来 ——
@@ -198,7 +199,7 @@ pub fn run(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
     if let Some(idle_seconds) = memory_idle_seconds() {
         match yunxi_bot_core::think::client::OpenAiThinker::from_home(
             &home,
-            ModelSpec::LOCAL_GEMMA.thinker_config(),
+            ModelSpec::LOCAL_QWEN4_UNCENSORED.thinker_config(),
         ) {
             Ok(thinker) => {
                 let pipeline = Arc::new(MemoryPipeline::new(
@@ -313,10 +314,9 @@ pub fn run(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
         budget.window_tokens = w;
         budget.reserve_for_reply = budget.reserve_for_reply.min(w / 8);
     }
-    // 本机 Qwen3.5-9B 的 MLX 侧车按 32k 上下文配置；人格前缀较大，
-    // 不能沿用云端的 64k 预算——否则会话不压缩，请求会直接被侧车拒绝。
+    // Qwen4 + mlx-serve 按 512K（524288）上下文启动（kv-quant 8）。
     let mut local_budget = ContextBudget::for_model(companion_adapter.spec.model);
-    local_budget.window_tokens = 81920;
+    local_budget.window_tokens = 524288;
     local_budget.reserve_for_reply = 10240;
 
     let mut ledger = Ledger::open(crate::ledger_path())?;
@@ -470,11 +470,19 @@ pub fn run(args: &[String]) -> Result<i32, Box<dyn std::error::Error>> {
                     write_event(json!({"type":"error","message":"空消息"}));
                     continue;
                 }
-                let classification = match classifier.classify(&raw) {
-                    Ok(c) => c,
-                    Err(e) => {
-                        write_event(json!({"type":"error","message":format!("分类失败: {e}")}));
-                        continue;
+                let classification = if chat_only {
+                    crate::task_classifier::Classification {
+                        kind: InputKind::Chat,
+                        reason: "聊天模式（MVP，不调用决策模型）".into(),
+                        model: None,
+                    }
+                } else {
+                    match classifier.classify(&raw) {
+                        Ok(c) => c,
+                        Err(e) => {
+                            write_event(json!({"type":"error","message":format!("分类失败: {e}")}));
+                            continue;
+                        }
                     }
                 };
                 let is_chat = matches!(classification.kind, InputKind::Chat);
