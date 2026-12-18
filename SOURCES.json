@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-18",
+  "purpose": "YunXi umbrella monorepo",
+  "import_method": "git subtree add (full history, no squash)",
+  "repos": [
+    {
+      "repo": "YunXi-Bot",
+      "branch": "codex/computer-core",
+      "sha": "625103978ea94d2b8f9a4ae417eaeec2224a4448",
+      "date": "2026-10-25"
+    },
+    {
+      "repo": "YunXi-Ember",
+      "branch": "cursor/prediction-reward-decision-8a7a",
+      "sha": "7391f9199db6727b633740929077993003c906e1",
+      "date": "2026-11-23"
+    },
+    {
+      "repo": "YunXi-BrainMemory-Runtime",
+      "branch": "main",
+      "sha": "5b497ab4de7afedf4e5ce06941c6b471031fff1e",
+      "date": "2026-10-25"
+    },
+    {
+      "repo": "YunXi-Native",
+      "branch": "tui/visual-redesign",
+      "sha": "075d8d5e34d9679a414a1c93def80891ad7fdcc9",
+      "date": "2026-09-29"
+    },
+    {
+      "repo": "YunXi-Agent",
+      "branch": "master",
+      "sha": "53789520b815754f261586734910853649bc227b",
+      "date": "2026-09-17"
+    },
+    {
+      "repo": "YunXi-Next",
+      "branch": "codex/complete-plugin-runtime",
+      "sha": "00fbc83f4b7f4d0c7cfb3469b2a2526ff174291d",
+      "date": "2026-09-08"
+    },
+    {
+      "repo": "yunxi-agent-miyu",
+      "branch": "codex/yunxi-product-rename",
+      "sha": "f23a08889fcec262a202ff72fb9a5d9bcabf09a7",
+      "date": "2026-10-04"
+    },
+    {
+      "repo": "YunXi-Voice-Runtime",
+      "branch": "master",
+      "sha": "1b2f96068e926e6b531d970d601665f8b6c49925",
+      "date": "2026-08-06"
+    }
+  ],
+  "note": "YunXi-Bot imported from codex/computer-core (latest active commit, 2026-10-25 16:28 +08). It is ahead 2 / behind 1 vs main; main is not a superset. Other repos use latest active branch where ahead of default branch."
+}
