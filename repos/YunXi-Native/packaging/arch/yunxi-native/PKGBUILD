@@ -1,0 +1,50 @@
+# Maintainer: YunXi Native project
+#
+# Source build package for the Linux-native YunXi host.  The source revision is
+# pinned so an AUR-style build never silently follows the moving main branch.
+
+pkgname=yunxi-native
+pkgver=2.3.3.hotfix.32
+pkgrel=34
+pkgdesc='Linux-native natural-language terminal agent host for YunXi Agent'
+arch=('x86_64' 'aarch64')
+url='https://github.com/sjxbbdb/YunXi-Native'
+license=('Apache-2.0')
+depends=('gcc-libs' 'glibc')
+makedepends=('cargo' 'git')
+optdepends=('fish: Miyu-style natural-language shell interception')
+
+_commit='3861a00ce574c323d23d966525b417f8b0bb409f'
+source=("${pkgname}::git+${url}.git#commit=${_commit}")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}"
+  # Arch makepkg may inject release LTO/LLD flags.  Bundled SQLite and ring
+  # must stay explicit native static links for the Rust 1.98 toolchain.
+  export CARGO_PROFILE_RELEASE_LTO=off
+  export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-fuse-ld=bfd"
+  export CFLAGS="${CFLAGS//-flto=auto/}"
+  export CXXFLAGS="${CXXFLAGS//-flto=auto/}"
+  cargo build --release --locked -p yunxi-agent-linux
+}
+
+check() {
+  cd "${srcdir}/${pkgname}"
+  export CARGO_PROFILE_RELEASE_LTO=off
+  export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-fuse-ld=bfd"
+  export CFLAGS="${CFLAGS//-flto=auto/}"
+  export CXXFLAGS="${CXXFLAGS//-flto=auto/}"
+  cargo test --release --locked -p yunxi-agent-linux
+}
+
+package() {
+  cd "${srcdir}/${pkgname}"
+  install -Dm755 target/release/yunxi-linux "${pkgdir}/usr/bin/yunxi-linux"
+  install -Dm644 packaging/arch/yunxi-native/yunxi-linux.service \
+    "${pkgdir}/usr/lib/systemd/user/yunxi-linux.service"
+  install -Dm644 packaging/arch/yunxi-native/yunxi-knowledge-worker@.service \
+    "${pkgdir}/usr/lib/systemd/user/yunxi-knowledge-worker@.service"
+  install -Dm644 README.md "${pkgdir}/usr/share/doc/${pkgname}/README.md"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
