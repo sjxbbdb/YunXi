@@ -315,17 +315,8 @@ ipcMain.on("chat:send", (_event, text) => {
   const value = typeof text === "string" ? text : ""
   if (value.trim()) writeChat({ type: "chat", text: value })
 })
-ipcMain.on("chat:new", () => writeChat({ type: "new" }))
-ipcMain.on("chat:open", (_event, id) => {
-  if (typeof id === "string" && id) writeChat({ type: "open", session: id })
-})
-ipcMain.on("chat:listSessions", () => writeChat({ type: "list_sessions" }))
 ipcMain.on("chat:effort", (_event, value) => {
   if (typeof value === "string") writeChat({ type: "effort", value })
-})
-ipcMain.on("chat:approval", (_event, payload) => {
-  const id = Number(payload?.id)
-  if (Number.isFinite(id)) writeChat({ type: "approval", id, allow: Boolean(payload?.allow) })
 })
 
 ipcMain.handle("app:openDataDir", async () => {

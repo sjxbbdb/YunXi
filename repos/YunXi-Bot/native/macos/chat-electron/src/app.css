@@ -133,42 +133,12 @@ textarea:focus-visible,
   background: radial-gradient(88% 82% at 50% 48%, rgba(251, 249, 244, 0.34), transparent 74%);
 }
 
-.app-shell > .sidebar,
 .app-shell > .chat-pane {
   position: relative;
   z-index: 1;
 }
 
-/* ---------- 侧栏：一整块浮起来的纸玻璃 ---------- */
-
-.sidebar {
-  display: flex;
-  flex: 0 0 272px;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.76);
-  border-radius: 26px;
-  background: linear-gradient(158deg, rgba(255, 254, 250, 0.7), rgba(250, 249, 244, 0.46));
-  box-shadow:
-    0 24px 55px -38px rgba(20, 37, 30, 0.55),
-    0 2px 7px rgba(20, 37, 30, 0.045),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(30px) saturate(132%);
-  -webkit-backdrop-filter: blur(30px) saturate(132%);
-  -webkit-app-region: drag;
-  transition:
-    flex-basis 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    width 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 34px 8px 15px 8px;
-  user-select: none;
-}
+/* ---------- 基础控件：品牌章 / 状态点 / 图标按钮 ---------- */
 
 .brand-mark {
   display: inline-grid;
@@ -187,32 +157,6 @@ textarea:focus-visible,
     0 2px 6px rgba(103, 68, 39, 0.2);
 }
 
-.brand-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.brand-name {
-  color: var(--foreground);
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-}
-
-.brand-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--ink-soft);
-  font-size: 10.5px;
-  letter-spacing: 0.015em;
-  line-height: 1.3;
-}
-
 .status-dot {
   display: inline-block;
   flex: none;
@@ -226,10 +170,6 @@ textarea:focus-visible,
 .status-dot.is-offline {
   background: #b7a48b;
   box-shadow: 0 0 0 2.5px rgba(183, 164, 139, 0.14);
-}
-
-.brand-collapse {
-  margin-left: auto;
 }
 
 .icon-button {
@@ -264,240 +204,6 @@ textarea:focus-visible,
   cursor: default;
 }
 
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  height: 38px;
-  margin: 0 4px;
-  padding: 0 10px;
-  border: 1px solid rgba(34, 49, 42, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.48);
-  color: #87918b;
-  box-shadow: inset 0 1px 2px rgba(20, 35, 28, 0.035);
-  transition:
-    border-color 160ms ease,
-    background 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.search-box:focus-within {
-  border-color: rgba(62, 104, 94, 0.32);
-  background: rgba(255, 255, 255, 0.66);
-  box-shadow:
-    0 0 0 3px rgba(47, 89, 82, 0.08),
-    inset 0 1px 2px rgba(20, 35, 28, 0.03);
-}
-
-.search-box input {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--foreground);
-  font-size: 12.5px;
-  line-height: 1.4;
-}
-
-.search-box input::placeholder {
-  color: #8a948e;
-  opacity: 1;
-}
-
-.search-clear {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(33, 48, 41, 0.09);
-  color: #68746d;
-  cursor: pointer;
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 30px;
-  margin: 10px 6px 2px 8px;
-  color: #7e8882;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.075em;
-  user-select: none;
-}
-
-.session-scroll {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 2px;
-  min-height: 0;
-  padding: 2px 4px 8px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-}
-
-.session-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.session-empty {
-  margin: 0;
-  padding: 30px 8px;
-  color: var(--ink-faint);
-  font-size: 11.5px;
-  text-align: center;
-}
-
-.session-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 7px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 9px 9px 9px 7px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  text-align: left;
-  transition:
-    background 150ms ease,
-    border-color 150ms ease,
-    box-shadow 150ms ease;
-}
-
-.session-item:hover {
-  background: rgba(255, 255, 255, 0.38);
-}
-
-.session-item.is-active {
-  border-color: rgba(255, 255, 255, 0.82);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.5));
-  box-shadow:
-    0 7px 18px -14px rgba(20, 37, 30, 0.45),
-    0 1px 2px rgba(20, 37, 30, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.session-dot {
-  flex: none;
-  width: 5px;
-  height: 5px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: transparent;
-  transition:
-    background 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.session-item.is-active .session-dot {
-  background: var(--spruce);
-  box-shadow: 0 0 0 3px rgba(47, 89, 82, 0.1);
-}
-
-.session-copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.session-title {
-  overflow: hidden;
-  color: #334039;
-  font-size: 12.6px;
-  font-weight: 450;
-  letter-spacing: 0.004em;
-  line-height: 1.42;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.session-item.is-active .session-title {
-  color: #1f2d26;
-  font-weight: 600;
-}
-
-.session-meta {
-  color: #8a938d;
-  font-size: 10.3px;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.012em;
-  line-height: 1.3;
-}
-
-.sidebar-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 2px;
-  padding: 11px 9px 3px;
-  border-top: 1px solid rgba(33, 48, 41, 0.075);
-  color: #7e8882;
-  font-size: 10.3px;
-  user-select: none;
-}
-
-.footer-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* 收起后的窄轨 */
-
-.sidebar.is-collapsed {
-  flex-basis: 62px;
-  width: 62px;
-  align-items: center;
-}
-
-.rail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  padding: 44px 0 12px;
-  box-sizing: border-box;
-}
-
-.rail-brand {
-  margin-bottom: 8px;
-}
-
-.rail-button {
-  width: 34px;
-  height: 34px;
-  border-radius: 11px;
-}
-
-.rail-spacer {
-  flex: 1;
-}
-
-.rail-status {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 24px;
-}
-
 /* ---------- 主区域 ---------- */
 
 .chat-pane {
@@ -515,8 +221,8 @@ textarea:focus-visible,
   flex: none;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: 54px;
-  padding: 3px 8px 0 8px;
+  height: 64px;
+  padding: 5px 10px 0 10px;
   user-select: none;
   -webkit-app-region: drag;
 }
@@ -536,28 +242,46 @@ textarea:focus-visible,
 
 .topbar-center {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 1px;
+  gap: 8px;
+  padding: 4px 14px 4px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 254, 250, 0.55), rgba(251, 249, 244, 0.36));
+  box-shadow:
+    0 10px 26px -20px rgba(20, 37, 30, 0.5),
+    0 1px 2px rgba(20, 37, 30, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(24px) saturate(130%);
+  -webkit-backdrop-filter: blur(24px) saturate(130%);
   pointer-events: none;
+}
+
+.topbar-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
 }
 
 .topbar-name {
   color: var(--foreground);
   font-size: 13.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1.3;
+  letter-spacing: 0.07em;
+  line-height: 1.25;
 }
 
 .topbar-status {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   color: #7e8882;
-  font-size: 10px;
+  font-size: 9.6px;
   letter-spacing: 0.02em;
-  line-height: 1.3;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 /* 更多菜单 */
@@ -675,11 +399,20 @@ textarea:focus-visible,
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 26px);
 }
 
+/* 没有侧栏以后，对话收在一条舒服的阅读宽度里，而不是横跨整块窗口。 */
+.thread-conversation [data-slot="scroll-area-content"].thread-content {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 26px 26px;
+  box-sizing: border-box;
+}
+
 .thread-stack {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-top: 10px;
+  padding-top: 8px;
   padding-bottom: 6px;
 }
 
@@ -951,10 +684,6 @@ textarea:focus-visible,
 }
 
 @media (max-width: 980px) {
-  .sidebar:not(.is-collapsed) {
-    flex-basis: 240px;
-  }
-
   .composer-dock {
     padding-right: 16px;
     padding-left: 16px;

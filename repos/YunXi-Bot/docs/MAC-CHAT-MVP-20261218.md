@@ -1,6 +1,6 @@
 # macOS 原生聊天 MVP（2026-12-18）
 
-> 后续更新：默认聊天外壳已经切到 **Electron/React + coss ui Chat**，见 [ELECTRON-CHAT-UI-20261218.md](ELECTRON-CHAT-UI-20261218.md)。本文保留的是最初 SwiftUI 窗口 + Rust 后端的接线与验收记录；后端协议、Qwen4 适配和 `--chat-only` 仍然有效。
+> 后续更新：默认聊天外壳是 **Electron/React + coss ui Chat**，当前为**单入口主对话**，见 [ELECTRON-SINGLE-ENTRY-20261218.md](ELECTRON-SINGLE-ENTRY-20261218.md) 与文章笔记 [SUPER-AGENT-NOTES-20261218.md](SUPER-AGENT-NOTES-20261218.md)；多会话首版记录 [ELECTRON-CHAT-UI-20261218.md](ELECTRON-CHAT-UI-20261218.md)。本文保留的是最初 SwiftUI 窗口 + Rust 后端的接线与验收记录；后端协议、Qwen4 适配和 `--chat-only` 仍然有效。
 
 目标：以本机已有的 YunXi-Bot 为基础，先把「**有界面、能聊天**」跑通。
 

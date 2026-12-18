@@ -1,5 +1,7 @@
 # 云熙 Electron 聊天前端：纸感 / 海玻璃 / 墨绿（2026-12-18）
 
+> **历史版本说明（22:49 更新）**：本文记录的是最初带多会话侧栏的版本（commit `b3acc468`）。用户随后明确不要多会话列表，界面已按 DeepSeek Harness 的 Super-agent 思路改成**单入口主对话**；当前版本见 [ELECTRON-SINGLE-ENTRY-20261218.md](ELECTRON-SINGLE-ENTRY-20261218.md)。本文保留作为视觉/实现过程记录。
+
 > 对应代码：`native/macos/chat-electron/`
 > 对应 App：`target/macos/云熙.app`
 > 一键启动：仓库根 `启动云熙聊天.command`（Electron 版优先，SwiftUI 旧版 fallback）

@@ -36,7 +36,7 @@
 
 当前只开了 chat-only MVP：默认模型已切到 Qwen4 无审查版，工具、Laya 分类、记忆/嵌入的旧依赖还没接回，详见 [`repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md`](repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md)。
 
-**2026-12-18 夜更新**：默认外壳切到 **Electron + React 19 + [coss ui](https://coss.com/ui) Chat（MIT）**，做成浅纸 / 海玻璃 / 墨绿的中性 macOS 通信工具感，刻意避开紫渐变、星芒、机器人头像等“AI 味”。旧的 21st.dev Liquid Glass 复刻版保留在 SwiftUI（commit `8baf1f7c`）。详见 [ELECTRON-CHAT-UI-20261218.md](repos/YunXi-Bot/docs/ELECTRON-CHAT-UI-20261218.md)；此前 SwiftUI 版见 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。
+**2026-12-18 深夜更新**：默认外壳是 **Electron + React 19 + [coss ui](https://coss.com/ui) Chat（MIT）**，浅纸 / 海玻璃 / 墨绿，刻意避开紫渐变、星芒、机器人头像等“AI 味”。按 DeepSeek Harness 的文章 *Exploring Super-agent Design: Towards a More Autonomous Agent System*，界面已改成**单入口主对话**：撤掉多会话列表 / 搜索 / 新对话 / 切换会话，用户只面对一个连续的“云熙”，session 留在后端作实现细节。详见 [ELECTRON-SINGLE-ENTRY-20261218.md](repos/YunXi-Bot/docs/ELECTRON-SINGLE-ENTRY-20261218.md) 与文章笔记 [SUPER-AGENT-NOTES-20261218.md](repos/YunXi-Bot/docs/SUPER-AGENT-NOTES-20261218.md)；多会话首版记录 [ELECTRON-CHAT-UI-20261218.md](repos/YunXi-Bot/docs/ELECTRON-CHAT-UI-20261218.md)；更早的 SwiftUI 版 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。
 
 ## 子项目
 
