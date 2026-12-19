@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "YunXi companion mode",
+    "description": "Default single-entry YunXi companion conversation; work and tool requests route to DSH workers.",
+    "detail": "docs/DETAIL.md"
+  }
+}

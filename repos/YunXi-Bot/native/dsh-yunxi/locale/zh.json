@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "云熙主模式",
+    "description": "默认的单入口云熙陪伴对话；工作/工具请求路由给 DSH Worker。",
+    "detail": "docs/DETAIL.md"
+  }
+}

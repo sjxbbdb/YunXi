@@ -1,0 +1,4 @@
+# 云熙主模式：Host 半注册 /yunxi-bridge 同源桥接；Client 半注册 main 页与侧栏入口。
+- insert:
+    - id: dsh-yunxi
+      name: '@local/dsh-yunxi'

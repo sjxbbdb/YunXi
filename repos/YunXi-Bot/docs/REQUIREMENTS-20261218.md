@@ -175,3 +175,41 @@
   `crates/yunxi-bot-core/src/think/router.rs`（`DEEPSEEK_FLASH`）
 - 原文：<https://x.com/DeepSeekHarness/status/2116857257245987236>
 - 原型：<https://github.com/deepseek-ai/dsh-superagent-prototype>
+
+---
+
+## 9. 2026-12-19 更新：改成 DSH 主模式（已跑通第一版）
+
+> 用户新方向：
+> “默认进入到 yunxi，涉及到工作或者工具调用的时候，将任务请求路由到 dsh。”
+> “前端可以按照 dsh 的要求重构。”
+> “不是指咱们再去搭一套，还有，你要先跑通，我在 yunxi 说一句任务，任务请求可以路由到 dsh，所有 worker 的能力都是 dsh 的能力。”
+> “我说的电脑原生操控，指的是 dsh 的原生操控。”
+
+### 9.1 现在的架构（取代前面“Electron 是主客户端 / 另做云 Worker”的部分）
+
+- **DSH 桌面的主模式**：`@local/dsh-yunxi` bundle 已装进 DSH `desktop` profile；启动默认进入 main 页 `yunxi`，自动收起 DSH 侧栏；侧栏保留「云熙」入口，右上角 `DSH` 可展开原生导航。
+- **前台**：仍是纸感/海玻璃单入口聊天页，但按 DSH 插件规范写（`window.__ModuleLoader__` + `slots` + `--yx-*` 自有配色；尚未映射 DSH 主题 token）。
+- **本地陪伴**：Host bridge 启动现有 `yunxi-bot chat-server --resume --chat-only`（本地 Qwen4）。已验证真实发消息/流式/回复。
+- **工作/工具 → DSH Worker**：**不再自建 Worker**。直接用 DSH 自己的 `ctx.subagents.startActivation`（`spawn` provider、`agentPreset: "standard"`、`parent: 当前 DSH 会话 Agent`、`delivery: "caller"`）。Worker 带 DSH 的 77 个工具（含 `cua_run_code` 原生电脑操控）与云模型 `deepseek-account/deepseek-flash`，权限/审批继承 DSH 当前会话；只把最终 `output` 文本作为“DSH 工作结果”卡带回主对话，过程不进聊天流。
+- **路由**：`/task`、`/work` 显式走 DSH；`/chat` 强制本地；自然语言工作意图词（如“帮我查/打开/操作/文件/终端/截图…”）自动走 DSH；其余本地聊天。**这是启发式，不是语义分类器。**
+
+### 9.2 本轮已验证
+
+- `plugin_manager install_bundle` → applied、无 warnings；`main` 的 `yunxi` occupant active；`sidebar.panellist` 的 `yunxi`（order -10）active。
+- 页面自动进入并轮询 Host `/state`（DSH WebView UA 已记录）。
+- 本地聊天：真实发“测试一下云熙主模式。”→ 本地 Qwen4 回复；messages 28→30；状态 idle。
+- DSH 文本任务：`/task 用一句话说明什么是幂等性。` → DSH subagent child `be7fa2e1-…`（parent 当前会话）→ 41 字结果 → 结果卡。
+- 自然语言任务 + DSH 原生操控：“帮我查一下现在电脑上开着哪些应用…用 DSH 原生电脑操控去看。”→ 自动路由 DSH Worker child `26fa8865-…`；其 `tool/call` 实际为 `skill(computer-use)` → `cua_run_code` → `cua_run_code`；`turn/end: completed`；返回 5 个应用名。
+- Worker 继承当前 DSH 的 `approval/policy: never`（DSH 语义：不询问，需审批的调用自动 rejected，**不是自动放行**）、`sandbox: danger-full-access`。因此没绕过审批，但**人工审批卡尚未接入云熙**；不可逆动作目前会被拒绝而不是可批准。
+
+详细验收、调试踩坑与未验证项：[DSH-YUNXI-MAIN-MODE-20261219.md](DSH-YUNXI-MAIN-MODE-20261219.md)。
+插件源码与说明：`native/dsh-yunxi/`。
+
+### 9.3 下一步（按优先级）
+
+1. **路由语义化**：用本地 Router 分类替代关键词；或加“交给 DSH”显式入口 + UI 显示此次路由。
+2. **人工审批**：给 Worker `ask` 并把 DSH 审批事件/卡片接回云熙（任务“需要你确认”）；在此之前不要把它当作支持人工审批的执行器。
+3. **结果持久化**：Worker 结果卡在插件重载后会消失（DSH 子会话日志仍在）。
+4. **视觉验收**：本轮 CUA 拿 DSH 窗口授权超时，未截图；需在真实窗口检查默认进入/侧栏收起/结果卡，并决定是否接入 DSH 主题 token。
+5. 评估旧 Electron 客户端是否留作 fallback（当前未运行；DSH 页面是主入口）。
