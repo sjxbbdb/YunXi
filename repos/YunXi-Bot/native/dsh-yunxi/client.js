@@ -286,6 +286,98 @@ window.__ModuleLoader__.load({
       )
     }
 
+    class YunXiBoundary extends React.Component {
+      constructor(props) {
+        super(props)
+        this.state = { error: null }
+      }
+
+      static getDerivedStateFromError(error) {
+        return { error }
+      }
+
+      componentDidCatch(error) {
+        try {
+          console.error("[dsh-yunxi] page render error", error)
+        } catch {
+          // ignore
+        }
+      }
+
+      render() {
+        if (!this.state.error) return this.props.children
+        const layout = this.props.layout
+        const paper = {
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "32px",
+          boxSizing: "border-box",
+          color: "#1f2a25",
+          fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif',
+          background: "linear-gradient(148deg, #f5f3ee 0%, #efede6 54%, #e8ede7 100%)",
+        }
+        const card = {
+          maxWidth: "460px",
+          padding: "22px 24px",
+          borderRadius: "18px",
+          border: "1px solid rgba(47, 89, 82, 0.16)",
+          background: "rgba(255, 253, 248, 0.82)",
+          boxShadow: "0 20px 48px -30px rgba(20, 38, 31, 0.5)",
+          lineHeight: 1.7,
+          fontSize: "14px",
+        }
+        const button = {
+          height: "32px",
+          padding: "0 13px",
+          border: "1px solid rgba(47, 89, 82, 0.2)",
+          borderRadius: "9px",
+          background: "#305c55",
+          color: "#f8f5ed",
+          font: "inherit",
+          fontSize: "12px",
+          cursor: "pointer",
+        }
+        const ghost = { ...button, background: "rgba(255,255,255,0.45)", color: "#3f554c", borderColor: "rgba(47, 89, 82, 0.16)" }
+        return h(
+          "div",
+          { style: paper, role: "alert" },
+          h(
+            "div",
+            { style: card },
+            h("div", { style: { fontSize: "16px", fontWeight: 600, marginBottom: "8px" } }, "云熙页面出了点问题"),
+            h("p", { style: { margin: "0 0 6px", color: "#66756e", fontSize: "12.5px" } }, "这不是你的操作；错误已被拦住，DSH 和其他对话没有受影响。"),
+            h("p", { style: { margin: "0 0 14px", color: "#8b9690", fontSize: "11px", wordBreak: "break-word" } }, String(this.state.error && this.state.error.message ? this.state.error.message : this.state.error || "")),
+            h(
+              "div",
+              { style: { display: "flex", gap: "8px", flexWrap: "wrap" } },
+              h(
+                "button",
+                { type: "button", style: button, onClick: () => { try { window.location.reload() } catch { /* ignore */ } } },
+                "重载页面",
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  style: ghost,
+                  onClick: () => {
+                    try {
+                      layout.selectPanel(null)
+                    } catch {
+                      // ignore
+                    }
+                  },
+                },
+                "回到 DSH 对话",
+              ),
+            ),
+          ),
+        )
+      }
+    }
+
     function makePanel(ctx) {
       return function YunXiPanel() {
         const [state, setState] = useState(null)
@@ -639,13 +731,18 @@ window.__ModuleLoader__.load({
 
     function apply(ctx) {
       // 主页面 + 侧栏入口。
+      const Panel = makePanel(ctx)
+      function YunXiPage(props) {
+        return h(YunXiBoundary, { layout: ctx.layout }, h(Panel, props))
+      }
+
       ctx.slots.inject("main", () =>
         ctx.slots.register(
           {
             name: "main",
             key: "yunxi",
           },
-          makePanel(ctx),
+          YunXiPage,
         ),
       )
 

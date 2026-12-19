@@ -84,7 +84,7 @@ DSH 桌面（desktop profile）
 - **修复**：把 `worker` / `workerRunning` 声明移到所有 hook 之前。只改 `client.js` 时 `set_plugin` 没触发 Host recompose；`touch index.js client.js` 后再 `set_plugin` 才使 Host 重载、Client HMR 重挂。
 - **恢复证据**：Host 日志在 05:17:09 / 05:17:25 记录到 DSH WebView UA（Mozilla/5.0）的首次 `/state` 轮询；新增只读 `/yunxi-bridge/debug` 计数，Worker 结果卡出现前后 `statePollCount/clientPollCount`：25/25 → 42/41，证明结果卡渲染后页面仍存活。
 - **以后规则**：每次改 `client.js` 后必须确认 Host 的 `clientPollCount`（或日志里的 Mozilla UA 首次轮询）持续增长，不能只看 Host curl 通、`node --check` 或 slot 注册。
-- **待补**：Client 还没有 ErrorBoundary；后续加一层“页面出错时显示恢复按钮”的兜底，避免单个渲染错误再次黑屏。
+- **兜底已加**：外层 `YunXiBoundary` React ErrorBoundary 已包住 main 页；渲染错误时显示浅纸色恢复卡（`重载页面` / `回到 DSH 对话`），并 `console.error` 记录，不再全黑。挂载后 `/debug` 显示 `clientPollCount: 23`（DSH WebView 轮询正常）。
 
 ## 4. 后续（按优先级）
 
