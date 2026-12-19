@@ -326,6 +326,9 @@ window.__ModuleLoader__.load({
 
         const messages = state && Array.isArray(state.messages) ? state.messages : []
         const last = messages.length ? messages[messages.length - 1] : null
+        // 必须先于所有 hook 依赖声明（否则依赖数组会触发 TDZ ReferenceError，整页黑屏）。
+        const worker = state && state.worker ? state.worker : null
+        const workerRunning = Boolean(worker && worker.status === "running")
 
         // 新消息 / 流式增长时跟随到底部；用户滚上去就不强行拉回。
         useEffect(() => {
@@ -416,8 +419,6 @@ window.__ModuleLoader__.load({
         const busy = Boolean(state && state.busy)
         const streaming = Boolean(state && state.streaming)
         const effort = (state && state.effort) || "auto"
-        const worker = state && state.worker ? state.worker : null
-        const workerRunning = Boolean(worker && worker.status === "running")
         const working = busy || workerRunning
 
         const renderMessage = (message) => {

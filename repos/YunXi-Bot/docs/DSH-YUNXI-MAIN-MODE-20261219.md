@@ -71,11 +71,20 @@ DSH 桌面（desktop profile）
 2. 用 `agentDefaultModel.currentSelection()` 给裸 Worker 传 `deepseek-account/deepseek-flash` 后，仍出现 `DeepSeek Messages transport failed`（多次重试）。换 `ccswitch/gpt-6-luna` 返回 401 Invalid token（该 provider 的 key 不可用）。
 3. **最终正解**：Worker 必须走 DSH 自己的 subagent 运行时：
    `ctx.subagents.startActivation({ provider: "spawn", parent: 当前 Agent, agentPreset: "standard", delivery: "caller", prompt: [...] })`
-   - `parent` 由 `ctx.agents.get(process.env.DSH_SESSION_ID)` 获取（本机为当前主会话 `session-054f…`）。
+   - `parent` 优先 `ctx.agents.get(process.env.DSH_SESSION_ID)`；**本机 Host 环境里该 env 为 null**，实际回退到 `ctx.agents.list()[0]`，日志确认选中当前主会话 `session-054f…`。多主会话并存时应改得更精确（这是已知弱点）。
    - 返回 `activation.result`：`output` / `diagnostic` / `stopReason`；无需再猜 `deriveMessages()`。
    - 它带有正确的父子线（`origin: subagent`, `delegationDepth: 1`）、模型继承与 DSH 工具（含 CUA）。
 4. Worker 子会话文件在 `~/.dsh/sessions/--Users-mac-Documents-deepseek-harness-default-workspace--/<childId>/session.v4.jsonl.zstd`，可用 `zstd -dc` 检查 `request/header`、`tool/call`、`turn/end`。
 5. 桥接日志：`YunXi/repos/YunXi-Bot/data/logs/dsh-yunxi-bridge.log`（不提交；不打印 key）。
+
+## 3.1 黑屏事故与修复（2026-12-19 13:12–13:17）
+
+- **现象**：用户看到 DSH 窗口完全黑屏。
+- **根因**：加入 Worker 结果卡 UI 时，把 `const workerRunning = ...` 放在组件底部，却在它之前声明的 `useEffect` / `useCallback` 依赖数组里引用 → JavaScript TDZ `ReferenceError: Cannot access 'workerRunning' before initialization`；DSH Client HMR 后组件首次渲染崩溃，main 面板全黑。`node --check` 只查语法，查不出这种运行时错误；当时我仅用 curl 验证了 Host `/state`，没有确认 DSH WebView 是否仍在轮询。
+- **修复**：把 `worker` / `workerRunning` 声明移到所有 hook 之前。只改 `client.js` 时 `set_plugin` 没触发 Host recompose；`touch index.js client.js` 后再 `set_plugin` 才使 Host 重载、Client HMR 重挂。
+- **恢复证据**：Host 日志在 05:17:09 / 05:17:25 记录到 DSH WebView UA（Mozilla/5.0）的首次 `/state` 轮询；新增只读 `/yunxi-bridge/debug` 计数，Worker 结果卡出现前后 `statePollCount/clientPollCount`：25/25 → 42/41，证明结果卡渲染后页面仍存活。
+- **以后规则**：每次改 `client.js` 后必须确认 Host 的 `clientPollCount`（或日志里的 Mozilla UA 首次轮询）持续增长，不能只看 Host curl 通、`node --check` 或 slot 注册。
+- **待补**：Client 还没有 ErrorBoundary；后续加一层“页面出错时显示恢复按钮”的兜底，避免单个渲染错误再次黑屏。
 
 ## 4. 后续（按优先级）
 

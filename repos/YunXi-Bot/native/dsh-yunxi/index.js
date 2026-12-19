@@ -107,6 +107,8 @@ export function apply(ctx) {
   let stdoutBuffer = ""
   let stderrBuffer = ""
   let firstStatePollLogged = false
+  let statePollCount = 0
+  let clientPollCount = 0
   let streamingId = null
   let serial = 0
   let workerActivation = null
@@ -567,6 +569,8 @@ export function apply(ctx) {
       const sub = url.pathname.startsWith(BRIDGE) ? url.pathname.slice(BRIDGE.length) || "/" : "/"
 
       if (req.method === "GET" && sub === "/state") {
+        statePollCount += 1
+        if (String(req.headers["user-agent"] ?? "").includes("Mozilla")) clientPollCount += 1
         if (!bootAttempted) {
           bootAttempted = true
           startChat()
@@ -576,6 +580,18 @@ export function apply(ctx) {
           appendLog(`[bridge] first /state poll from client (ua=${String(req.headers["user-agent"] ?? "").slice(0, 60)})`)
         }
         writeJson(res, 200, snapshot())
+        return
+      }
+
+      if (req.method === "GET" && sub === "/debug") {
+        writeJson(res, 200, {
+          statePollCount,
+          clientPollCount,
+          firstStatePollLogged,
+          bootAttempted,
+          worker: state.worker,
+          parentId: process.env.DSH_SESSION_ID ?? null,
+        })
         return
       }
 
