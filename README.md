@@ -75,9 +75,17 @@ cd YunXi
 
 **2026-12-18 深夜更新**：默认外壳是 **Electron + React 19 + [coss ui](https://coss.com/ui) Chat（MIT）**，浅纸 / 海玻璃 / 墨绿，刻意避开紫渐变、星芒、机器人头像等“AI 味”。按 DeepSeek Harness 的文章 *Exploring Super-agent Design: Towards a More Autonomous Agent System*，界面已改成**单入口主对话**：撤掉多会话列表 / 搜索 / 新对话 / 切换会话，用户只面对一个连续的“云熙”，session 留在后端作实现细节。详见 [ELECTRON-SINGLE-ENTRY-20261218.md](repos/YunXi-Bot/docs/ELECTRON-SINGLE-ENTRY-20261218.md) 与文章笔记 [SUPER-AGENT-NOTES-20261218.md](repos/YunXi-Bot/docs/SUPER-AGENT-NOTES-20261218.md)；多会话首版记录 [ELECTRON-CHAT-UI-20261218.md](repos/YunXi-Bot/docs/ELECTRON-CHAT-UI-20261218.md)；更早的 SwiftUI 版 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。 当时的需求与收工快照见 [REQUIREMENTS-20261218.md](repos/YunXi-Bot/docs/REQUIREMENTS-20261218.md)。
 
+## 自动同步
+
+GitHub Actions 每 15 分钟检查一次 8 个子库。无冲突的增量自动进入总库 `main` 的 `repos/<子库名>/` 目录，总库的修改不会反向推送。实际执行时间可能受 GitHub 排队影响。
+
+- **查看进度**　[运行记录与手动同步](https://github.com/sjxbbdb/YunXi/actions/workflows/sync.yml) · [各分支最近同步的提交](SYNC.json)
+- **同步范围**　跟踪 8 个默认分支，以及下表中与默认分支不同的 5 个原始导入分支。其他开发分支合入跟踪分支后才会同步。已有的分支差异保留，从启用时的版本开始计算增量。
+- **遇到冲突**　保留该来源上次成功的版本，其他来源仍可推进。查看 [维护说明](.github/sync/README.md) 了解冲突处理和分支变更。
+
 ## 版本与来源
 
-总库保留了八个子项目首次导入时的 Git 历史。下表记录 2026-12-18 的导入版本，部分来自非默认分支。后续开发各自推进，原库更新不会自动同步。完整提交号与分目录同步记录见 [SOURCES.json](SOURCES.json)。
+总库保留了八个子项目首次导入时的 Git 历史。下表记录 2026-12-18 的导入版本，完整提交号与分目录导入记录见 [SOURCES.json](SOURCES.json)。
 
 | 子目录 | 原仓库 | 导入分支 | 导入 commit |
 |---|---|---|---|
