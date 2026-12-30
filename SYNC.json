@@ -1,0 +1,31 @@
+{
+  "YunXi-Bot": {
+    "main": "81dc279029c287d05ae7be0423a7528f147e6d2c",
+    "codex/computer-core": "625103978ea94d2b8f9a4ae417eaeec2224a4448"
+  },
+  "YunXi-Ember": {
+    "main": "f83b2156475cb9f80cec3be26fcbbb8834c0e1a6",
+    "cursor/prediction-reward-decision-8a7a": "7391f9199db6727b633740929077993003c906e1"
+  },
+  "YunXi-BrainMemory-Runtime": {
+    "main": "5b497ab4de7afedf4e5ce06941c6b471031fff1e"
+  },
+  "YunXi-Native": {
+    "main": "eaba47bab26582a6cb6d25fa6f3b76f61a1b0fcb",
+    "tui/visual-redesign": "075d8d5e34d9679a414a1c93def80891ad7fdcc9"
+  },
+  "YunXi-Agent": {
+    "master": "53789520b815754f261586734910853649bc227b"
+  },
+  "YunXi-Next": {
+    "main": "b850e8dbbb8ff4cdc2a6006d0e3e3c782a990027",
+    "codex/complete-plugin-runtime": "00fbc83f4b7f4d0c7cfb3469b2a2526ff174291d"
+  },
+  "yunxi-agent-miyu": {
+    "main": "f9a51313c23130d77cc08c374147518a3ea45434",
+    "codex/yunxi-product-rename": "f23a08889fcec262a202ff72fb9a5d9bcabf09a7"
+  },
+  "YunXi-Voice-Runtime": {
+    "master": "1b2f96068e926e6b531d970d601665f8b6c49925"
+  }
+}

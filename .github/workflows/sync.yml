@@ -1,0 +1,47 @@
+name: 同步云熙子库
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yunxi-source-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'sjxbbdb/YunXi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 读取总库同步规则
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/sync
+      - name: 检查来源并准备三方合并
+        id: sync
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+          GIT_AUTHOR_NAME: 'github-actions[bot]'
+          GIT_AUTHOR_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+          GIT_COMMITTER_NAME: 'github-actions[bot]'
+          GIT_COMMITTER_EMAIL: '41898282+github-actions[bot]@users.noreply.github.com'
+        run: python3 -I .github/sync/sync.py
+      - name: 将无冲突的增量与版本记录一起推送到 main
+        if: steps.sync.outputs.commit != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.sync.outputs.commit }}
+        run: |
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "$COMMIT:refs/heads/main"
+          echo "已推送 [${COMMIT:0:10}]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$COMMIT)" >> "$GITHUB_STEP_SUMMARY"
+      - name: 报告未能同步的来源
+        if: steps.sync.outputs.blocked == 'yes'
+        run: |
+          echo "::error::有来源未同步，原版本保持不变。请查看本次任务摘要。"
+          exit 1
