@@ -52,5 +52,15 @@
       "date": "2026-08-06"
     }
   ],
-  "note": "YunXi-Bot imported from codex/computer-core (latest active commit, 2026-10-25 16:28 +08). It is ahead 2 / behind 1 vs main; main is not a superset. Other repos use latest active branch where ahead of default branch."
+  "note": "At initial import on 2026-12-18: YunXi-Bot imported from codex/computer-core (latest active commit, 2026-10-25 16:28 +08). It is ahead 2 / behind 1 vs main; main is not a superset. Other repos use latest active branch where ahead of default branch.",
+  "component_imports": [
+    {
+      "repo": "YunXi-Bot",
+      "branch": "main",
+      "sha": "6215bd985f6152618f79c0cbc8cf662a5c9d9ad6",
+      "source": "memory-lab",
+      "destination": "repos/YunXi-Bot/memory-lab",
+      "tree": "df982fa125a3194c6b7e68d68404fc454f6e11af"
+    }
+  ]
 }

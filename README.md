@@ -1,19 +1,56 @@
-# YunXi
+# 云熙 · YunXi
 
-云熙（YunXi）家族的统一仓库，面向同一个目标：**一个常驻、陪伴优先、本地优先的通用 personal Agent**。
+云熙是一个长期陪伴用户的个人助理。目标是让你在同一段对话里聊天、交代任务、收到结果，也能从过去的对话中找回事情的来龙去脉。
 
-主力产品代码在 [`repos/YunXi-Bot`](repos/YunXi-Bot)：macOS 上的 Rust 常驻代理，包含 CLI、原生聊天窗口、daemon、工具审批、台账和本地记忆。其余项目是它的前代、Linux 线、架构探索、语音/记忆 sidecar 与设计研究。
+**[主程序](repos/YunXi-Bot/) · [DSH 任务委派](repos/YunXi-Bot/native/dsh-yunxi/) · [记忆工作台](repos/YunXi-Bot/memory-lab/desk/) · [全部子项目](#全部子项目) · [下载与试用](#下载与试用)**
 
-## 约定
+## 从这里开始
 
-- 本仓库是一个 **umbrella monorepo**：`repos/` 下每个目录都是原仓库的完整导入，保留各自的 git 历史。
-- 导入使用各仓库**最新活跃分支**（见下表），不是只看默认分支。
-- 每个子项目保持独立：有自己的 `README.md`、构建文件和工具链。顶层不是统一的 Cargo workspace；进入对应目录按各自 README 使用。
-- 原 GitHub 仓库仍然保留，暂未归档。
+| 想做什么 | 入口 | 目前能做到哪一步 |
+| --- | --- | --- |
+| 看一条消息怎样交给 Worker | [云熙插件](repos/YunXi-Bot/native/dsh-yunxi/README.md) · [路由与验收记录](repos/YunXi-Bot/docs/DSH-YUNXI-MAIN-MODE-20261219.md) | 插件原型用命令或关键词分流。普通聊天走本地服务，`/task` 交给 DSH 子智能体，结果回到同一页面。需要另装 DSH，人工审批流程尚未接通。 |
+| 找到某天说过的原话 | [Memory Lab](repos/YunXi-Bot/memory-lab/) · [遗忘规则](repos/YunXi-Bot/memory-lab/experiments/forgetting/v4.md) | 独立实验库将类别、概括和详细记录关联起来，支持按时间或事件查找、更正、局部撤回和到期管理。尚未接入主会话。 |
+| 用模型管理记忆 | [Mac 工作台与模型操作说明](repos/YunXi-Bot/memory-lab/desk/README.md) | 可离线手动管理，也可选 OpenAI、DeepSeek 或已登录的 Codex。对话时会把消息和必要的候选记忆交给所选服务。 |
+| 修改桌面聊天界面 | [Electron](repos/YunXi-Bot/native/macos/chat-electron/) · [SwiftUI](repos/YunXi-Bot/native/macos/chat-swiftui/) | 两套本地聊天客户端。根目录启动脚本打开独立聊天窗口，DSH 插件需在宿主中加载。 |
+| 研究任务如何执行 | [命令行与服务](repos/YunXi-Bot/crates/yunxi-bot-cli/) · [核心逻辑](repos/YunXi-Bot/crates/yunxi-bot-core/) · [辅助服务](repos/YunXi-Bot/sidecar/) | Bot 自身的调度、审批和台账与 DSH Worker 各有执行边界。 |
 
-## 快速开始：macOS 聊天 MVP（2026-12-18）
+## 全部子项目
 
-目前的最小闭环：**Electron/React 聊天客户端（coss ui Chat）→ YunXi-Bot `chat-server` → mlx-serve（Qwen4-35B-A3B-Uncensored-MLX-AD-4bit，512K）**，只做聊天。SwiftUI 旧版保留作 fallback。
+点项目名进入总库中的源码，点右侧仓库名查看独立开发历史。各项目分别构建，进入目录后先读该项目的 README。
+
+| 项目 | 用途与状态 | 独立仓库 |
+| --- | --- | --- |
+| [主程序](repos/YunXi-Bot/) | macOS 个人助理，包含 Rust 内核、命令行、后台任务和桌面聊天。总库另有 DSH 插件和独立记忆工作台。 | [YunXi-Bot](https://github.com/sjxbbdb/YunXi-Bot) |
+| [前代助理](repos/YunXi-Agent/) | 面向 Windows 的 Rust 助理，保留了终端交互、人格、工具执行和多智能体协作实现。 | [YunXi-Agent](https://github.com/sjxbbdb/YunXi-Agent) |
+| [Linux 系统交互](repos/YunXi-Native/) | 用自然语言操作 Linux 的实验项目，可查看终端界面、执行权限和系统打包。 | [YunXi-Native](https://github.com/sjxbbdb/YunXi-Native) |
+| [Linux 陪伴助手](repos/yunxi-agent-miyu/) | 基于 Miyu 的独立分支，探索在终端里持续对话和执行任务。 | [yunxi-agent-miyu](https://github.com/sjxbbdb/yunxi-agent-miyu) |
+| [插件架构](repos/YunXi-Next/) | Rust 内核和 Cordis 插件运行时原型，研究如何把可扩展能力放到独立进程。 | [YunXi-Next](https://github.com/sjxbbdb/YunXi-Next) |
+| [本地语音](repos/YunXi-Voice-Runtime/) | 为前代 Agent 提供语音识别和合成的 Python 服务，附启动脚本和模拟测试。 | [YunXi-Voice-Runtime](https://github.com/sjxbbdb/YunXi-Voice-Runtime) |
+| [脑记忆研究](repos/YunXi-BrainMemory-Runtime/) | 用 FastAPI 和 SQLite 探索记忆、目标与自主活动。它与 Memory Lab 分别运行，数据各自管理。 | [YunXi-BrainMemory-Runtime](https://github.com/sjxbbdb/YunXi-BrainMemory-Runtime) |
+| [云熙·火种](repos/YunXi-Ember/) | 关于预测、反馈与自主学习的设计笔记和实验计划，目前只有文档。 | [YunXi-Ember](https://github.com/sjxbbdb/YunXi-Ember) |
+
+## 下载与试用
+
+一次克隆即可取得八个项目的源码，无需初始化子模块。模型权重、密钥和个人运行数据需自行配置。
+
+```sh
+git clone https://github.com/sjxbbdb/YunXi.git
+cd YunXi
+```
+
+**试用独立记忆工作台**　Mac 需 Rust 1.88+ 和 Xcode 命令行工具。在总库根目录运行下列命令，首次下载锁定依赖。启动后可先用模拟记录测试检索，无需配置 API 密钥。
+
+```sh
+(
+  cd repos/YunXi-Bot/memory-lab &&
+  cargo fetch --locked &&
+  ./启动记忆工作台.command
+)
+```
+
+**试用桌面聊天**　以下是 2026-12-18 的本地模型方案，依赖指定权重和推理引擎。只使用记忆工作台可跳过这一节。
+
+本地聊天路径：**Electron/React 聊天客户端（coss ui Chat）→ YunXi-Bot `chat-server` → mlx-serve（Qwen4-35B-A3B-Uncensored-MLX-AD-4bit，512K）**，只做聊天。SwiftUI 旧版保留作 fallback。
 
 1. 权重和运行数据不随仓库提交；本机放在 `repos/YunXi-Bot/data/models/Qwen4-35B-A3B-Uncensored-MLX-AD-4bit`，引擎在 `~/Applications/mlx-serve/mlx-serve`。
 2. 一键启动（如 mlx-serve 未运行，会先按 `--kv-quant 8 --ctx-size 524288` 拉起，再打开 app）：
@@ -34,11 +71,13 @@
 
    旧 SwiftUI 版仍可 `bash scripts/build-macos-chat-swiftui.sh` 重建（`云熙聊天.app` 是 fallback）。
 
-当前只开了 chat-only MVP：默认模型已切到 Qwen4 无审查版，工具、Laya 分类、记忆/嵌入的旧依赖还没接回，详见 [`repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md`](repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md)。
+这个入口只开了 chat-only MVP：默认模型已切到 Qwen4 无审查版，工具、Laya 分类、记忆/嵌入的旧依赖还没接回，详见 [`repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md`](repos/YunXi-Bot/docs/MAC-CHAT-MVP-20261218.md)。
 
-**2026-12-18 深夜更新**：默认外壳是 **Electron + React 19 + [coss ui](https://coss.com/ui) Chat（MIT）**，浅纸 / 海玻璃 / 墨绿，刻意避开紫渐变、星芒、机器人头像等“AI 味”。按 DeepSeek Harness 的文章 *Exploring Super-agent Design: Towards a More Autonomous Agent System*，界面已改成**单入口主对话**：撤掉多会话列表 / 搜索 / 新对话 / 切换会话，用户只面对一个连续的“云熙”，session 留在后端作实现细节。详见 [ELECTRON-SINGLE-ENTRY-20261218.md](repos/YunXi-Bot/docs/ELECTRON-SINGLE-ENTRY-20261218.md) 与文章笔记 [SUPER-AGENT-NOTES-20261218.md](repos/YunXi-Bot/docs/SUPER-AGENT-NOTES-20261218.md)；多会话首版记录 [ELECTRON-CHAT-UI-20261218.md](repos/YunXi-Bot/docs/ELECTRON-CHAT-UI-20261218.md)；更早的 SwiftUI 版 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。 当前需求与收工快照见 [REQUIREMENTS-20261218.md](repos/YunXi-Bot/docs/REQUIREMENTS-20261218.md)。
+**2026-12-18 深夜更新**：默认外壳是 **Electron + React 19 + [coss ui](https://coss.com/ui) Chat（MIT）**，浅纸 / 海玻璃 / 墨绿，刻意避开紫渐变、星芒、机器人头像等“AI 味”。按 DeepSeek Harness 的文章 *Exploring Super-agent Design: Towards a More Autonomous Agent System*，界面已改成**单入口主对话**：撤掉多会话列表 / 搜索 / 新对话 / 切换会话，用户只面对一个连续的“云熙”，session 留在后端作实现细节。详见 [ELECTRON-SINGLE-ENTRY-20261218.md](repos/YunXi-Bot/docs/ELECTRON-SINGLE-ENTRY-20261218.md) 与文章笔记 [SUPER-AGENT-NOTES-20261218.md](repos/YunXi-Bot/docs/SUPER-AGENT-NOTES-20261218.md)；多会话首版记录 [ELECTRON-CHAT-UI-20261218.md](repos/YunXi-Bot/docs/ELECTRON-CHAT-UI-20261218.md)；更早的 SwiftUI 版 [LIQUID-GLASS-UI-20261218.md](repos/YunXi-Bot/docs/LIQUID-GLASS-UI-20261218.md)。 当时的需求与收工快照见 [REQUIREMENTS-20261218.md](repos/YunXi-Bot/docs/REQUIREMENTS-20261218.md)。
 
-## 子项目
+## 版本与来源
+
+总库保留了八个子项目首次导入时的 Git 历史。下表记录 2026-12-18 的导入版本，部分来自非默认分支。后续开发各自推进，原库更新不会自动同步。完整提交号与分目录同步记录见 [SOURCES.json](SOURCES.json)。
 
 | 子目录 | 原仓库 | 导入分支 | 导入 commit |
 |---|---|---|---|
@@ -51,22 +90,6 @@
 | `repos/yunxi-agent-miyu` | [yunxi-agent-miyu](https://github.com/sjxbbdb/yunxi-agent-miyu) | `codex/yunxi-product-rename` | `f23a08889f` |
 | `repos/YunXi-Voice-Runtime` | [YunXi-Voice-Runtime](https://github.com/sjxbbdb/YunXi-Voice-Runtime) | `master` | `1b2f96068e` |
 
-## 导入快照
+总库在 Bot 初始版本上继续开发了桌面端和 DSH 插件。后来从 [YunXi-Bot main 的 6215bd9](https://github.com/sjxbbdb/YunXi-Bot/tree/6215bd985f6152618f79c0cbc8cf662a5c9d9ad6/memory-lab) 单独同步了 `memory-lab/`，保留了已有的聊天与任务路由实现。
 
-生成日期：2026-12-18。完整 SHA 与源分支见 [`SOURCES.json`](SOURCES.json)。
-
-- **YunXi-Bot** — 当前主线，macOS 陪伴型常驻 Agent（Rust）
-- **YunXi-Agent** — 前代 Windows Agent（Rust）
-- **YunXi-Native** — Linux 自然语言控制平面（Rust）
-- **yunxi-agent-miyu** — Linux 原生陪伴 Agent，Miyu fork（Rust）
-- **YunXi-Next** — Cordis 插件内核架构探索（Rust）
-- **YunXi-Voice-Runtime** — 本地 STT/TTS sidecar（Python）
-- **YunXi-BrainMemory-Runtime** — 脑记忆/情绪/目标研究 sidecar（Python）
-- **YunXi-Ember** — 仿人脑 / 火种设计研究（仅文档）
-
-## 状态说明
-
-- 合并只做代码与历史的聚合，不代表统一了架构、API 或构建。
-- 多个源仓库存在未合并的活跃分支；导入时按单个分支取材。对比与分支说明见 `SOURCES.json` 的 `note` 字段。
-- `YunXi-Bot` 的导入源是 GitHub 的 `codex/computer-core`（`625103978e`，2026-10-25）。本地旧 checkout 中未提交的 SwiftUI 窗口 / qwen-natural 改动已收进本仓库，并继续完成了 Qwen4 接线。`main` 上的 `fec0b1e` 与这条分支分叉，未包含（旧仓库保留）。
-- 旧 checkout `~/Desktop/YunXi bot` 仍在，作为 `data`、`target`、`.venv*` 的 symlink 来源；总仓库不提交这些大目录。
+各目录沿用原项目和第三方代码的许可与署名。使用或分发前请查看对应项目的授权文件，例如 [Bot 许可证](repos/YunXi-Bot/LICENSE) 和 [第三方声明](repos/YunXi-Bot/NOTICE)。
