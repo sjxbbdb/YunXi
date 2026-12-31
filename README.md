@@ -2,7 +2,7 @@
 
 云熙是一个长期陪伴用户的个人助理。目标是让你在同一段对话里聊天、交代任务、收到结果，也能从过去的对话中找回事情的来龙去脉。
 
-**[主程序](repos/YunXi-Bot/) · [DSH 任务委派](repos/YunXi-Bot/native/dsh-yunxi/) · [记忆工作台](repos/YunXi-Bot/memory-lab/desk/) · [全部子项目](#全部子项目) · [下载与试用](#下载与试用)**
+**[主程序](repos/YunXi-Bot/) · [DSH 任务委派](repos/YunXi-Bot/native/dsh-yunxi/) · [记忆工作台](repos/YunXi-Bot/memory-lab/desk/) · [架构与开发记录](docs/architecture/README.md) · [全部子项目](#全部子项目) · [下载与试用](#下载与试用)**
 
 ## 从这里开始
 
