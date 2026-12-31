@@ -12,10 +12,10 @@
   },
   "YunXi-Native": {
     "main": "5090ab2b3d8ee1240f7c6a61a84a3f730ea9ce74",
-    "tui/visual-redesign": "075d8d5e34d9679a414a1c93def80891ad7fdcc9"
+    "tui/visual-redesign": "dd32578c927aa562185ab26758659c5f694baeff"
   },
   "YunXi-Agent": {
-    "master": "53789520b815754f261586734910853649bc227b"
+    "master": "157f89cb80b150ffb533d8fd0c07db11560a2cd0"
   },
   "YunXi-Next": {
     "main": "b850e8dbbb8ff4cdc2a6006d0e3e3c782a990027",
