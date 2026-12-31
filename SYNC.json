@@ -8,10 +8,10 @@
     "cursor/prediction-reward-decision-8a7a": "6a45c19ef7aa05d763bb30ccb1ee2df6d5868988"
   },
   "YunXi-BrainMemory-Runtime": {
-    "main": "5b497ab4de7afedf4e5ce06941c6b471031fff1e"
+    "main": "ebf86ce10d4b8ac11f1f63003e79b6300cddda6e"
   },
   "YunXi-Native": {
-    "main": "eaba47bab26582a6cb6d25fa6f3b76f61a1b0fcb",
+    "main": "5090ab2b3d8ee1240f7c6a61a84a3f730ea9ce74",
     "tui/visual-redesign": "075d8d5e34d9679a414a1c93def80891ad7fdcc9"
   },
   "YunXi-Agent": {
