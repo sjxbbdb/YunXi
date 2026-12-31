@@ -19,11 +19,11 @@
   },
   "YunXi-Next": {
     "main": "1c65211bd21dbc8b07791d827921a009fc8bc717",
-    "codex/complete-plugin-runtime": "00fbc83f4b7f4d0c7cfb3469b2a2526ff174291d"
+    "codex/complete-plugin-runtime": "d2861c4abb8d19a2d2445ff7e9f903bfb0996e91"
   },
   "yunxi-agent-miyu": {
     "main": "763ada84394a2b13f326f5339a87eacf7a0160ae",
-    "codex/yunxi-product-rename": "f23a08889fcec262a202ff72fb9a5d9bcabf09a7"
+    "codex/yunxi-product-rename": "2a51623bf127da3adf1026ecaab93924800b923b"
   },
   "YunXi-Voice-Runtime": {
     "master": "1b2f96068e926e6b531d970d601665f8b6c49925"
