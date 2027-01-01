@@ -341,3 +341,61 @@ flowchart TD
 ```
 
 复核请求在记忆工具内部完成，Router 保留下一步和审批权。正常批准或拒绝均不再调用模型。借鉴 [LangGraph 的人工中断和恢复](https://docs.langchain.com/oss/python/langgraph/interrupts) 对暂停、恢复和副作用的区分，沿用已有的一次性确认和版本校验，没有引入新的工作流框架。
+
+## 由主会话选择记忆工具（2027-01-01）
+
+用户发出消息后，主会话可以直接继续，可以请求资料，也可以提议保存。记忆工具每次返回一个有权限上限的结果。模型收到结果后决定下一步。查到资料和允许引用是两个不同的状态。
+
+```mermaid
+flowchart TD
+    Input[输入中的文字] --> Warm[本机预热获准索引]
+    Input --> Submit[提交并核对本轮权限]
+    Submit -->|固定管理命令| Manage[本机查询或确认卡]
+    Submit -->|允许模型处理| R[主会话 Router]
+    R -->|pass| Empty[释放本轮节点]
+    Empty --> Reply[主会话生成回复]
+    R -->|query| Find[立体加权图检索]
+    Warm -.可复用.-> Find
+    Find --> Brief[至多六条候选概括]
+    Brief --> R
+    R -->|load| Replace[替换本轮工作集]
+    Replace -->|已选正文及路径| R
+    R -->|use| Scope[核实选择和来源]
+    Scope -->|保存一条答案和至多两条依据的副本| Empty
+    Reply --> Verify[按原有证据规则交付]
+    R -->|信息不足| Ask[追问]
+    R -->|新增或指定编号更正| Card[单次确认卡]
+    Manage -->|涉及更改| Card
+    Card -->|本人确认并重验版本| Store[原有记忆接口]
+    Card -->|拒绝或过期| End[结束本轮]
+    Ask --> End
+    Verify --> End
+    Store --> End
+    End --> Release[清理剩余工作集]
+```
+
+图中工作集的实际释放点在工具返回前。交给回复端的是核准后的证据副本。拒绝、异常、作用域变化同样触发清理。卸载使节点退出当前可用集合，后续决策请求不再附带它的正文。它不撤销已经发送的请求，也不删除长期库或保证清空所有内存副本。
+
+| 接口 | 现行调用规则 |
+|---|---|
+| 创 | 应用初始化空目录，残缺的旧库报错。聊天模型无建库权限。 |
+| 销 | 管理终端核对库名和版本后单独确认。聊天模型没有销毁动作。 |
+| 增 | 模型提交本轮完整事实。保留主体、否定和条件，禁止从候选或历史复制成新事实。 |
+| 删 | 明确管理指令区分移入回收站、恢复和撤回。变更显示范围，等待单次确认。释放节点不触发删除。 |
+| 改 | 明确编号后，模型可建议替换一个值或用户给出的整条新版。批准时复核版本与原话，禁止重新请求模型悄悄改写卡片。 |
+| 查 | 模型可跳过、查概括、换工作集、选择证据或放弃。原话、历史、编号查询沿用本机入口。 |
+
+模块协作如下。工具步骤沿用前台模型通道。调用方式参考 [OpenAI Agents SDK 的工具接口](https://openai.github.io/openai-agents-python/tools/) 和 [LangChain 的短期记忆管理](https://docs.langchain.com/oss/python/langchain/short-term-memory)。沿用现有图、权限与账本，无新增框架依赖。
+
+```mermaid
+flowchart LR
+    R[前台 DSH 会话] <-->|步骤与回执| H[Rust 宿主]
+    H <-->|会话与版本绑定| A[记忆接口]
+    A --> Search[词项 向量 时间 图扩展]
+    A --> Work[节点装卸与快照]
+    A --> Proof[来源和归属校验]
+    A --> Preview[预览与批准]
+    Preview --> Book[原有账本]
+    Book --> Search
+    Work --> Proof
+```
