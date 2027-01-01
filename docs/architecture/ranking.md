@@ -202,12 +202,18 @@ score = ln(1 + cue) + 0.36 * agreement + 0.15 * graph_gain
 
 ```text
 W0 = ∅, C ⊆ V, |C| ≤ 6
-load(S)   requires S ⊆ C ∩ V_now and S ≠ W
+load(S)   requires S ⊆ C ∩ V_now and no duplicate IDs in this request
+S = W     → verify snapshot, keep W and paths, return unchanged
+S ≠ W     → verify snapshot, replace W, return updated
 load      = S − W
 release   = W − S
 W_next    = S
 use(i,p)  requires i ∈ W and (p = 0 or verified_path(p, W, i))
 end       releases W
 ```
+
+先校验名单，再比较集合。同一次请求中出现两个相同编号仍然无效。两次分别请求相同编号，即使次序不同，后一次只返回状态。仍计入五步上限，不刷新授权，不改变路径，不自动选作答案。只有模型用 use 明确选择已读编号，才会核验引用资格。
+
+候选概括最多 72 个字符，只从本条记录抽取，不借用同组标题。短记录完整展示，防止丢失逗号后的所属人、事件和条件。长记录优先展示开头、本次查询与正文最长连续匹配的中段和结尾。三段长度为 23、24、23，用两个省略号标出缺口。匹配过短或中段与首尾相接时，改取首 35 和尾 36 字，中间用一个省略号。摘要没有引用权。若答案依赖被省略的条件，仍需加载原文。
 
 冷却到仅限显式查询的记录只在明确查询中读取，不能写入自动联想缓存。每步前后核对会话和版本，引用时还需逐节点核对来源。任何未加载节点、错误路径、越权操作、重复字段或失效版本都不能产生写入。代拟中的物主、数额等证明只允许取自上轮已展示的本人原话或本次唯一选中的记录。
