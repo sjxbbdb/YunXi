@@ -229,3 +229,34 @@ flowchart LR
 生成端和核验端只用关联原文确认对象。值、条件、时间与否定必须有答案记录支撑。原话查阅、代拟、整理版和已限制的话题各自保留原有边界。模型只能引用本轮编号。完成后释放未选节点，不把临时关系写成长期事实。
 
 参考 [Microsoft GraphRAG 的本地上下文构建](https://github.com/microsoft/graphrag/blob/main/packages/graphrag/graphrag/query/structured_search/local_search/mixed_context.py)对关系和原文的联合组织，以及 [Hindsight 的来源追溯](https://github.com/hindsightai/hindsight/blob/main/skills/hindsight-docs/references/developer/api/recall.md)对提炼结果与原始依据的区分。此处只借鉴思路，沿用项目现有组件和依赖。
+
+### 复核时补齐中间记录和查证歧义
+
+一条线索常常只能定位到人或物，所问的属性在另一条记录里。优先沿用当前检索到的原文和原有查接口。仅在已经获准的普通问题复核中选择关联路径，不会据此主动开启检索、存储新关系或扩大引用权限。
+
+```mermaid
+flowchart TD
+    A[已经获准送审的候选] --> B{工作区已满且可能缺少关联记录}
+    B -->|满足补查条件| C[从词项索引查找能连接两个线索的记录]
+    B -->|其他情况| D[按共同原词组织路径]
+    C -->|最多换入一条并复查权限| D
+    D --> E[同时列出互相竞争的解释]
+    E --> F{模型选择}
+    F -->|仍有空位且缺线索| G[按已见原词补查]
+    G --> D
+    F -->|无法区分| H[保留未知或追问]
+    F -->|选择记录或路径| I{存在竞争解释}
+    I -->|是| J[单独核对是否能唯一确定]
+    J -->|不能| H
+    I -->|否| K[锁定节点并核对原文及时效]
+    J -->|能| K
+    K -->|通过| L[唯一答案加至多两条指代依据]
+    K -->|未通过| M[停止交付]
+    L --> N[生成与最终核验]
+```
+
+复核可以只选择路径编号和时间类别，程序由路径末项确定唯一答案。若同时提交答案编号，两者必须一致。独立核对只能否决拟选结果，不能改选、写入、增加依据或授权。歧义分支可以引发澄清，不能直接转为引用依据。实物、项目和登记名中的引号单独做字面判定，保持原写入检查。
+
+方法参考 [IRCoT 的分步检索](https://github.com/StonyBrookNLP/ircot)、[HippoRAG 的事实和实体图检索](https://github.com/OSU-NLP-Group/HippoRAG/blob/main/src/hipporag/HippoRAG.py)和 [AmbigQA 对多种合理解释的标注](https://arxiv.org/abs/2004.10645)。复用已有实现，未复制外部代码或添加依赖。
+
+独立核对覆盖起点、中间节点和答案。若没有出现竞争，沿用原来的查证步骤。生成只使用末项回答所问，避免复述仅出现在中间记录里的连续词组。原有校验继续在发送回复前执行。
