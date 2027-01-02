@@ -6,9 +6,9 @@
 
 **当前研发重点 · 第三阶段记忆检索降耗**
 
-日用源码已移除输入线程的整图读取。十万条合成库中，四进程检索候选中位用时 51.41 毫秒，独立第二批有 12/24 进入前六。安装版继续采用原有完整核对与排序。第四阶段暂停。
+日用源码已移除输入线程的整图读取。十万条合成库最后 20 道未见题要求合并两条线索找到第三条原话，15 道首位命中、16 道进入前六。四进程预取仍为可选路径，安装版维持完整排序与核验。第四阶段暂停。
 
-[现行检索指南](repos/YunXi-Bot/docs/立体加权图并行检索指南.md) · [千至十万条检索实测](repos/YunXi-Bot/memory-unified/lab/parallel/retrieval.md) · [开发与取舍记录](docs/architecture/history.md#从打字到记忆候选) · [历史设计归档](docs/architecture/history/README.md)
+[现行检索指南](repos/YunXi-Bot/docs/立体加权图并行检索指南.md) · [三档回放和独立盲测](repos/YunXi-Bot/memory-unified/lab/parallel/convergence.md) · [开发与取舍记录](docs/architecture/history.md#跨记录查找原话) · [历史设计归档](docs/architecture/history/README.md)
 
 ## 从这里开始
 
