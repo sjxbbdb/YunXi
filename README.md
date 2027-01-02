@@ -4,12 +4,17 @@
 
 **[主程序](repos/YunXi-Bot/) · [DSH 任务委派](repos/YunXi-Bot/native/dsh-yunxi/) · [记忆工作台](repos/YunXi-Bot/memory-lab/desk/) · [架构与开发记录](docs/architecture/README.md) · [全部子项目](#全部子项目) · [下载与试用](#下载与试用)**
 
+**当前研发重点 · 第三阶段记忆检索降耗**
+[立体加权图并行检索指南](repos/YunXi-Bot/docs/立体加权图并行检索指南.md) · [千至十万条合成对照](repos/YunXi-Bot/memory-unified/lab/parallel/README.md) · [开发过程与取舍](docs/architecture/history.md#并行检索的设计与首次对照)
+
+下表列出各自可运行的入口。开发机独立版已经接入记忆工具，公开实验与本机安装分别验收。
+
 ## 从这里开始
 
 | 想做什么 | 入口 | 目前能做到哪一步 |
 | --- | --- | --- |
 | 看一条消息怎样交给 Worker | [云熙插件](repos/YunXi-Bot/native/dsh-yunxi/README.md) · [路由与验收记录](repos/YunXi-Bot/docs/DSH-YUNXI-MAIN-MODE-20261219.md) | 插件原型用命令或关键词分流。普通聊天走本地服务，`/task` 交给 DSH 子智能体，结果回到同一页面。需要另装 DSH，人工审批流程尚未接通。 |
-| 找到某天说过的原话 | [Memory Lab](repos/YunXi-Bot/memory-lab/) · [遗忘规则](repos/YunXi-Bot/memory-lab/experiments/forgetting/v4.md) | 独立实验库将类别、概括和详细记录关联起来，支持按时间或事件查找、更正、局部撤回和到期管理。尚未接入主会话。 |
+| 找到某天说过的原话 | [Memory Lab](repos/YunXi-Bot/memory-lab/) · [遗忘规则](repos/YunXi-Bot/memory-lab/experiments/forgetting/v4.md) | 独立实验库将类别、概括和详细记录关联起来，支持按时间或事件查找、更正、局部撤回和到期管理。此入口为独立实验库，主会话接入情况见[开发记录](docs/architecture/history.md)。 |
 | 用模型管理记忆 | [Mac 工作台与模型操作说明](repos/YunXi-Bot/memory-lab/desk/README.md) | 可离线手动管理，也可选 OpenAI、DeepSeek 或已登录的 Codex。对话时会把消息和必要的候选记忆交给所选服务。 |
 | 修改桌面聊天界面 | [Electron](repos/YunXi-Bot/native/macos/chat-electron/) · [SwiftUI](repos/YunXi-Bot/native/macos/chat-swiftui/) | 两套本地聊天客户端。根目录启动脚本打开独立聊天窗口，DSH 插件需在宿主中加载。 |
 | 研究任务如何执行 | [命令行与服务](repos/YunXi-Bot/crates/yunxi-bot-cli/) · [核心逻辑](repos/YunXi-Bot/crates/yunxi-bot-core/) · [辅助服务](repos/YunXi-Bot/sidecar/) | Bot 自身的调度、审批和台账与 DSH Worker 各有执行边界。 |
