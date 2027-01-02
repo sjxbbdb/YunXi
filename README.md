@@ -5,9 +5,10 @@
 **[主程序](repos/YunXi-Bot/) · [DSH 任务委派](repos/YunXi-Bot/native/dsh-yunxi/) · [记忆工作台](repos/YunXi-Bot/memory-lab/desk/) · [架构与开发记录](docs/architecture/README.md) · [全部子项目](#全部子项目) · [下载与试用](#下载与试用)**
 
 **当前研发重点 · 第三阶段记忆检索降耗**
-[立体加权图并行检索指南](repos/YunXi-Bot/docs/立体加权图并行检索指南.md) · [千至十万条合成对照](repos/YunXi-Bot/memory-unified/lab/parallel/README.md) · [开发过程与取舍](docs/architecture/history.md#并行检索的设计与首次对照)
 
-下表列出各自可运行的入口。开发机独立版已经接入记忆工具，公开实验与本机安装分别验收。
+开发机日用版已经接入记忆工具，正式检索仍核对完整授权视图并排序。并行下探是已锁定的目标设计，原型先用合成记录验证。第四阶段暂停。
+
+[现行检索指南](repos/YunXi-Bot/docs/立体加权图并行检索指南.md) · [千至十万条合成对照](repos/YunXi-Bot/memory-unified/lab/parallel/README.md) · [开发与取舍记录](docs/architecture/history.md#并行检索的设计与首次对照) · [历史设计归档](docs/architecture/history/README.md)
 
 ## 从这里开始
 
